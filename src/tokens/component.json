@@ -36,9 +36,9 @@
   "dialog-padding":       { "$value": "{space-8}",              "$type": "dimension", "$extensions": { "figma": { "variableId": "VariableID:1:124", "collectionId": "VariableCollectionId:1:92" } } },
   "dialog-shadow":        { "$value": "{shadow-lg}",            "$type": "shadow" },
   "dialog-z-index":       { "$value": "{z-index-modal}",        "$type": "other" },
-  "dialog-max-width-sm":  { "$value": "25rem",                  "$type": "dimension" },
-  "dialog-max-width-md":  { "$value": "35rem",                  "$type": "dimension" },
-  "dialog-max-width-lg":  { "$value": "50rem",                  "$type": "dimension" },
+  "dialog-max-width-sm":  { "$value": "25rem",                  "$type": "dimension", "$extensions": { "figma": { "variableId": "VariableID:64:693", "collectionId": "VariableCollectionId:1:92" } } },
+  "dialog-max-width-md":  { "$value": "35rem",                  "$type": "dimension", "$extensions": { "figma": { "variableId": "VariableID:64:694", "collectionId": "VariableCollectionId:1:92" } } },
+  "dialog-max-width-lg":  { "$value": "50rem",                  "$type": "dimension", "$extensions": { "figma": { "variableId": "VariableID:64:695", "collectionId": "VariableCollectionId:1:92" } } },
 
   "input-bg":                  { "$value": "{color-surface-default}", "$type": "color",     "$extensions": { "figma": { "variableId": "VariableID:1:125", "collectionId": "VariableCollectionId:1:92" } } },
   "input-border-color":        { "$value": "{color-border-default}",  "$type": "color",     "$extensions": { "figma": { "variableId": "VariableID:1:126", "collectionId": "VariableCollectionId:1:92" } } },

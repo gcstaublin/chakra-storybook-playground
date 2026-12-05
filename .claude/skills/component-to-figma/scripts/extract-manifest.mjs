@@ -5,6 +5,9 @@
 // it uses (with its Figma variable ID) or the literal it uses. Literals and
 // layer-skips are listed as findings, which seed the gap report.
 //
+// Slot recipes (defineSlotRecipe): each styled slot is extracted like a
+// single-box recipe; its entries carry `slot`, and `slots` lists them.
+//
 // Usage:
 //   node extract-manifest.mjs --recipe src/components/Button/recipe.ts \
 //     [--export buttonRecipe] [--tokens src/tokens] [--prefix ds] [--out docs/figma/button.manifest.json]
@@ -55,7 +58,11 @@ const mod = await import("data:text/javascript;base64," + Buffer.from(built.outp
 const exportName = args.export ?? Object.keys(mod).find((k) => mod[k] && typeof mod[k] === "object" && ("base" in mod[k] || "variants" in mod[k]));
 const recipe = mod[exportName];
 if (!recipe) throw new Error(`No recipe export found in ${args.recipe}`);
-if (recipe.slots) throw new Error("Slot recipes are not supported yet: extract each slot by hand or extend this script.");
+// Slots with any style in base or a variant, deduped (Chakra anatomies can repeat
+// a part); [null] for a single-box recipe.
+const slots = recipe.slots
+  ? [...new Set(recipe.slots)].filter((s) => recipe.base?.[s] || Object.values(recipe.variants ?? {}).some((ax) => Object.values(ax).some((v) => v?.[s])))
+  : [null];
 
 // ── 2. Load tokens (flat or nested DTCG), keep layer + Figma IDs ──
 const tokens = {};
@@ -100,6 +107,10 @@ const CONDITION_RULES = [
   ["invalid", /\[data-invalid\]|\[aria-invalid=true\]|:invalid/],
   ["placeholder", /::placeholder/],
   ["icon", /svg/],
+  ["open", /\[data-state=open\]/],
+  ["closed", /\[data-state=closed\]/],
+  ["reducedMotion", /prefers-reduced-motion/],
+  ["lastChild", /:last-child/],
 ];
 const unclassified = new Set();
 function conditionsOf(selector) {
@@ -117,7 +128,7 @@ let order = 0;
 function flatten(style, conds, source) {
   const out = [];
   for (const [k, v] of Object.entries(style ?? {})) {
-    const sel = CHAKRA_CONDITIONS[k] ?? (k.includes("&") || k.startsWith(":") ? k : null);
+    const sel = CHAKRA_CONDITIONS[k] ?? (k.includes("&") || k.startsWith(":") || k.startsWith("@") ? k : null);
     if (sel && v && typeof v === "object") out.push(...flatten(v, [...new Set([...conds, ...conditionsOf(sel)])], source));
     else out.push({ prop: k, raw: v, conditions: conds, source, order: order++ });
   }
@@ -140,14 +151,17 @@ function analyze(raw) {
 // ── 5. Combinations × states ──
 const axes = Object.fromEntries(Object.entries(recipe.variants ?? {}).map(([k, v]) => [k, Object.keys(v)]));
 const combos = Object.entries(axes).reduce((acc, [axis, values]) => acc.flatMap((c) => values.map((v) => ({ ...c, [axis]: v }))), [{}]);
-const baseDecls = flatten(recipe.base, [], "base");
 const IMPLIES = { active: ["hover"] }; // pressing implies hovering, so hover rules still apply while active
 const PERSISTENT = new Set(["invalid", "placeholder"]); // states that combine with any interaction state
 
 const entries = [];
 const stateKeys = new Map();
+for (const slot of slots) {
+const pick = (style) => (slot ? style?.[slot] : style);
+const tag = (src) => (slot ? `${slot}.${src}` : src);
+const baseDecls = flatten(pick(recipe.base), [], tag("base"));
 for (const combo of combos) {
-  const decls = [...baseDecls, ...Object.entries(combo).flatMap(([axis, val]) => flatten(recipe.variants[axis][val], [], `${axis}.${val}`))];
+  const decls = [...baseDecls, ...Object.entries(combo).flatMap(([axis, val]) => flatten(pick(recipe.variants[axis][val]), [], tag(`${axis}.${val}`)))];
   const sets = [[], ...decls.map((d) => d.conditions).filter((c) => c.length)];
   const uniq = new Map();
   const addSet = (s) => {
@@ -173,8 +187,9 @@ for (const combo of combos) {
       .sort((a, b) => a.conditions.length - b.conditions.length || a.order - b.order);
     const styles = {};
     for (const d of applicable) styles[d.prop] = { ...analyze(d.raw), from: d.source, when: d.conditions };
-    entries.push({ axes: combo, state: stateName, styles });
+    entries.push({ ...(slot ? { slot } : {}), axes: combo, state: stateName, styles });
   }
+}
 }
 
 // ── 6. Findings (seed the gap report) ──
@@ -205,6 +220,7 @@ const manifest = {
   recipe: relative(cwd, recipePath),
   export: exportName,
   prefix,
+  ...(recipe.slots ? { slots } : {}),
   axes,
   defaultVariants: recipe.defaultVariants ?? {},
   states: Object.fromEntries(stateKeys),

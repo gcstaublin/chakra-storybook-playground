@@ -1,0 +1,223 @@
+{
+  "$schema": "../../.claude/skills/component-to-figma/reference/spec-format.md",
+  "component": "Dialog",
+  "code": "src/components/Dialog/Dialog.tsx",
+  "figma": {
+    "page": "Dialog",
+    "section": "Dialog",
+    "componentSet": "Dialog",
+    "description": "Built from src/components/Dialog/recipe.ts (a slot recipe). A container with three areas: a locked header (title text only), a body slot (children) and a footer slot (footer). Lowercase props are 1:1 with code (size, title, children, footer); Capitalized props are Figma-only (Show header, Show footer). Show header off is a dialog named by aria-label instead of a title. The close (×) button is always shown, as in code. Width is a max width bound to dialog/max-width-*: instances can shrink, never grow past it."
+  },
+  "font": {
+    "family": "Times New Roman",
+    "style": "Regular",
+    "titleStyle": "Bold",
+    "why": "No font-family token and no font on the dialog, so Storybook renders the title and body text in the browser default serif (Times; the 600 title renders as Times Bold). Footer buttons keep their own Arial. No line-height in the recipe, so the browser uses `normal`: 23px for the 20px title, 18.5px per 16px body line. Figma Auto rounds body lines to 18px."
+  },
+  "textStyles": [
+    {
+      "name": "Dialog/Title",
+      "fontSize": "font-size-xl",
+      "fontWeight": "font-weight-semibold",
+      "lineHeight": "AUTO"
+    },
+    {
+      "name": "Dialog/Body",
+      "fontSize": "font-size-md",
+      "fontWeight": "font-weight-normal",
+      "lineHeight": "AUTO",
+      "why": "The body inherits 16px / 400 from the page; the recipe sets neither. Bound to the base tokens that match what renders."
+    }
+  ],
+  "layout": {
+    "sizes": {
+      "sm": {
+        "maxWidth": "dialog-max-width-sm",
+        "widthPx": 400
+      },
+      "md": {
+        "maxWidth": "dialog-max-width-md",
+        "widthPx": 560
+      },
+      "lg": {
+        "maxWidth": "dialog-max-width-lg",
+        "widthPx": 800
+      },
+      "full": {
+        "widthPx": 1024,
+        "heightPx": 768,
+        "radiusPx": 0,
+        "shadow": false,
+        "why": "full is 100% × 100% of the viewport with no positioner padding. 1024 × 768 is the Storybook iframe; resize instances freely. The body fills the extra height (flex: 1), so the footer sits at the bottom."
+      }
+    },
+    "why": "Content is width: 100% capped by max-width, in a positioner with 16px padding: at least max-width + 32px of screen gives exactly max-width, less shrinks it. Figma starts each size at its cap with maxWidth bound to the variable, so instances can be made narrower but not wider. Height hugs the content."
+  },
+  "slots": {
+    "content": {
+      "layout": "vertical",
+      "fill": "dialog-bg",
+      "radius": "dialog-border-radius",
+      "padding": "dialog-padding",
+      "shadow": "dialog-shadow = shadow-lg: literal drop shadows (0 10 15 -3 and 0 4 6 -4, black 10%); no effect style in the file and effects can't bind a variable"
+    },
+    "header": {
+      "shownBy": "Show header",
+      "paddingRight": "space-8",
+      "paddingBottom": "space-4",
+      "why": "Header margin-bottom (space-4) is drawn as bottom padding; it has no fill, so it looks the same."
+    },
+    "title": {
+      "textStyle": "Dialog/Title",
+      "fill": "color-text-primary",
+      "textProp": "title"
+    },
+    "body": {
+      "figmaSlot": "children",
+      "layout": "vertical",
+      "width": "fill",
+      "height": "hug; fill in size=full",
+      "default": "_Dialog/Body instance",
+      "why": "Always rendered in code; empty when there is no description or children."
+    },
+    "footer": {
+      "figmaSlot": "footer",
+      "shownBy": "Show footer",
+      "layout": "horizontal",
+      "align": "right, centred vertically",
+      "gap": "space-3",
+      "paddingTop": "space-6",
+      "width": "fill",
+      "default": "Button instances: variant=ghost 'Cancel', variant=primary 'Confirm' (size md)"
+    },
+    "closeTrigger": {
+      "component": "_Dialog/Close",
+      "position": "absolute, top space-3, right space-3 (x/y literal: Figma can't bind position)",
+      "alwaysShown": true
+    }
+  },
+  "components": {
+    "_Dialog/Close": {
+      "why": "The close (×) trigger: a bespoke button in code, always rendered, planned to become an IconButton. Private (leading underscore).",
+      "props": [
+        {
+          "name": "State",
+          "kind": "figma-only",
+          "values": [
+            "Default",
+            "Hover",
+            "Focus"
+          ]
+        }
+      ],
+      "box": {
+        "size": "space-8",
+        "radius": "border-radius-md",
+        "fill": {
+          "Default": null,
+          "Hover": "color-surface-muted",
+          "Focus": null
+        }
+      },
+      "icon": {
+        "svg": "M4 4l8 8M12 4l-8 8 in a 16×16 box, stroke 1.75, round caps (CloseIcon in Dialog.tsx)",
+        "color": {
+          "Default": "color-text-secondary",
+          "Hover": "color-text-primary",
+          "Focus": "color-text-secondary"
+        }
+      },
+      "ring": {
+        "state": "Focus",
+        "color": "color-border-focus",
+        "width": 2,
+        "offset": 2,
+        "radiusPx": 10,
+        "why": "outline 2px, offset 2px: radius 6 + 2 + 2 is an expression, so a literal"
+      }
+    },
+    "_Dialog/Body": {
+      "why": "Default content for the body slot: a simple confirm message, as in the Interactive story. In code this is the `description` prop, which renders first in the body.",
+      "textProps": [
+        {
+          "name": "description",
+          "default": "Are you sure you want to proceed? This action cannot be undone.",
+          "layer": "description"
+        }
+      ],
+      "text": {
+        "textStyle": "Dialog/Body",
+        "fill": "color-text-secondary",
+        "width": "fill"
+      }
+    }
+  },
+  "props": [
+    {
+      "name": "size",
+      "kind": "axis",
+      "axis": "size"
+    },
+    {
+      "name": "Show header",
+      "kind": "figma-only",
+      "type": "boolean",
+      "default": true,
+      "why": "In code the header renders only when `title` is passed; without it the dialog must have `aria-label`."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "default": "Confirm action",
+      "layer": "title"
+    },
+    {
+      "name": "children",
+      "kind": "slot",
+      "layer": "body",
+      "why": "1:1 with code's `children`. Made by hand on md; the plugin API can create slots, but build-dialog.js doesn't yet (gap R3)."
+    },
+    {
+      "name": "Show footer",
+      "kind": "figma-only",
+      "type": "boolean",
+      "default": true,
+      "why": "In code the footer renders only when `footer` is passed."
+    },
+    {
+      "name": "footer",
+      "kind": "slot",
+      "layer": "footer",
+      "why": "1:1 with code's `footer`. Made by hand on md (gap R3)."
+    }
+  ],
+  "states": [
+    {
+      "manifest": "open",
+      "why": "The only state drawn. closed, reducedMotion and title:focus differ only in motion or have no visible change; see the gap report."
+    }
+  ],
+  "grid": {
+    "rows": [
+      "size"
+    ],
+    "columnLabels": [
+      "default"
+    ]
+  },
+  "smallTest": {
+    "size": "md"
+  },
+  "knownGaps": [
+    {
+      "item": "Description margin",
+      "current": "In code the description has a 16px bottom margin (space-4) only when content follows it (0 as last child). The Figma body slot has no gap and _Dialog/Body no padding, so content added below the default message sits flush against it.",
+      "decision": "Logged, not solved in Figma (2026-12-05): spacing between body content needs deeper thinking on the code side first (who owns it: the body, the description, or the content)."
+    },
+    {
+      "item": "Slots are hand-made",
+      "current": "build-dialog.js doesn't create Figma slots yet (the plugin API can), and a full rebuild replaces the set, which removes them. sm, lg and full were added by duplicating md (figma/dialog-add-sizes.js), which re-links the property links clone() drops.",
+      "decision": "Until build-dialog.js creates slots (gap R3), recreate children and footer by hand after a full rebuild."
+    }
+  ]
+}
