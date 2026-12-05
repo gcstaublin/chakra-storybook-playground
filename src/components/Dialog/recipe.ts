@@ -46,11 +46,45 @@ export const dialogRecipe = defineSlotRecipe({
     header: {
       flexShrink: 0,
       marginBottom: "var(--ds-space-4)",
+      // Keep the title clear of the close button.
+      paddingRight: "var(--ds-space-8)",
     },
     title: {
+      margin: 0,
       fontSize: "var(--ds-font-size-xl)",
       fontWeight: "var(--ds-font-weight-semibold)",
       color: "var(--ds-color-text-primary)",
+      // Focused programmatically (initialFocus="heading") to orient the
+      // user; it isn't interactive, so no focus ring.
+      "&:focus": { outline: "none" },
+    },
+    description: {
+      margin: "0 0 var(--ds-space-4)",
+      "&:last-child": { marginBottom: 0 },
+    },
+    closeTrigger: {
+      position: "absolute",
+      top: "var(--ds-space-3)",
+      right: "var(--ds-space-3)",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "var(--ds-space-8)",
+      height: "var(--ds-space-8)",
+      padding: 0,
+      border: "none",
+      borderRadius: "var(--ds-border-radius-md)",
+      backgroundColor: "transparent",
+      color: "var(--ds-color-text-secondary)",
+      cursor: "pointer",
+      "&:hover": {
+        backgroundColor: "var(--ds-color-surface-muted)",
+        color: "var(--ds-color-text-primary)",
+      },
+      "&:focus-visible": {
+        outline: "2px solid var(--ds-color-border-focus)",
+        outlineOffset: "2px",
+      },
     },
     body: {
       flex: "1",
