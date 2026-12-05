@@ -1,46 +1,78 @@
-import { useEffect, useRef } from "react";
-import { chakra } from "@chakra-ui/react";
-import { dialogStyles } from "./recipe";
+import { useRef } from "react";
+import { Dialog as ChakraDialog, Portal } from "@chakra-ui/react";
 
-export interface DialogProps {
+interface DialogBaseProps {
   isOpen: boolean;
   onClose: () => void;
-  title?: string;
+  /** Pinned below the body; stays visible when the body scrolls. */
+  footer?: React.ReactNode;
+  /** Use "alertdialog" for confirmations that interrupt the user. */
+  role?: "dialog" | "alertdialog";
+  /**
+   * Element to focus when the dialog opens. For a destructive confirmation,
+   * point this at the safe action (e.g. Cancel). Defaults to the first
+   * focusable element.
+   */
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
   children: React.ReactNode;
 }
 
-export function Dialog({ isOpen, onClose, title, children }: DialogProps) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const styles = dialogStyles;
+// A dialog needs an accessible name: a visible title, or an aria-label when
+// there is no title.
+export type DialogProps = DialogBaseProps &
+  (
+    | { title: string; "aria-label"?: never }
+    | { title?: undefined; "aria-label": string }
+  );
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
+const FOCUSABLE =
+  'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-  if (!isOpen) return null;
+export function Dialog({
+  isOpen,
+  onClose,
+  title,
+  footer,
+  role = "dialog",
+  initialFocusRef,
+  children,
+  "aria-label": ariaLabel,
+}: DialogProps) {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  // Zag's alertdialog focuses its close trigger by default; we don't render
+  // one, so without this focus would stay on the page behind the dialog.
+  const getInitialFocus = () =>
+    initialFocusRef?.current ??
+    contentRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
+    contentRef.current;
 
   return (
-    <chakra.div css={styles.root}>
-      <chakra.div css={styles.overlay} onClick={onClose} aria-hidden="true" />
-      <chakra.div
-        ref={dialogRef}
-        css={styles.content}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={title ? "dialog-title" : undefined}
-      >
-        {title && (
-          <chakra.h2 id="dialog-title" css={styles.title}>
-            {title}
-          </chakra.h2>
-        )}
-        {children}
-      </chakra.div>
-    </chakra.div>
+    <ChakraDialog.Root
+      open={isOpen}
+      onOpenChange={(details) => {
+        if (!details.open) onClose();
+      }}
+      role={role}
+      initialFocusEl={getInitialFocus}
+    >
+      <Portal>
+        <ChakraDialog.Backdrop />
+        <ChakraDialog.Positioner>
+          <ChakraDialog.Content
+            ref={contentRef}
+            aria-label={title ? undefined : ariaLabel}
+          >
+            {title && (
+              <ChakraDialog.Header>
+                <ChakraDialog.Title>{title}</ChakraDialog.Title>
+              </ChakraDialog.Header>
+            )}
+            <ChakraDialog.Body>{children}</ChakraDialog.Body>
+            {footer && <ChakraDialog.Footer>{footer}</ChakraDialog.Footer>}
+          </ChakraDialog.Content>
+        </ChakraDialog.Positioner>
+      </Portal>
+    </ChakraDialog.Root>
   );
 }
