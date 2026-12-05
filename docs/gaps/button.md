@@ -33,7 +33,7 @@ Things nothing in code sets, so the browser or Chakra fills them in.
 | ID | Item | Current | Opportunity | Kind | Severity |
 |---|---|---|---|---|---|
 | B1 | Font family | No font-family token exists. Buttons render in Arial, the browser's default button font, and other browsers may differ. | Add `font-family-body` and `button-font-family`. In Figma, switch the three `Button/*` text styles to that family. | Browser | High |
-| B2 | Font weight | Code asks for 600. Arial has no 600, so the browser uses Bold (700). `button/font-weight` can't be bound in Figma. | Fixed by B1: pick a family with a real 600 weight, then bind the weight in the text styles. | Browser | High |
+| B2 | Font weight | Code asks for 600. Arial has no 600, so the browser and Figma both fall back to Arial Bold (700). The weight variable is bound in the `Button/*` text styles, but what renders is 700. | Fixed by B1: pick a family with a real 600 weight. The binding is already in place, so the text styles pick it up. | Browser | High |
 | B3 | Chakra defaults are off | `createSystem(config)` doesn't load Chakra's `defaultConfig`: no reset CSS, no global styles, no Chakra tokens, no `_icon`/`_hover` shorthands. | Decide on purpose: stay lean and add our own reset and global styles, or adopt `defaultConfig`. Document the choice. | Browser | Med |
 | B4 | Letter spacing | Not set, so the browser uses its default (`normal`). Figma text styles use 0%. | Add a `letter-spacing` token if the chosen font needs one. | Browser | Low |
 
