@@ -27,7 +27,7 @@ Chakra UI v3 ships with its own built-in recipes registered under common names l
 
 **The fix used here:** all custom recipes are registered under `ds`-prefixed keys (`dsButton`, `dsCard`, `dsInput`, `dsGrid`) so there is no collision. Keep this convention when adding new recipes.
 
-**Same issue applies to slot recipes:** Chakra owns `"dialog"` as a built-in slot recipe key. Our `Dialog` component works around this by calling its styles object directly from the import rather than going through `useSlotRecipe`.
+**The exception — wrapping a Chakra component:** when a component is built on Chakra's own parts (our `Dialog` wraps Chakra's `Dialog`), the recipe *must* use Chakra's key, because those parts look it up by name internally. `dialogRecipe` is registered under `slotRecipes.dialog` for that reason. There is no type collision here: we never call `useSlotRecipe({ key: "dialog" })` ourselves, and Chakra's `defaultConfig` isn't loaded, so ours is the only `dialog` recipe at runtime.
 
 ---
 
