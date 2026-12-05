@@ -89,7 +89,8 @@ Full table with reasons: `reference/css-to-figma.md`.
 
 ## Limits
 
-- The builder handles single-box components with one text layer per variant (Button, Badge, Tag, Input). Slot recipes, icons and nested parts need the builder extended; the manifest still works for them.
+- The builder handles single-box components with one text layer per variant (Button, Badge, Tag, Input). `extract-manifest.mjs` reads slot recipes (each styled part becomes entries tagged `slot`), but `plan.mjs` and `build-component.js` don't handle containers yet. Dialog uses Dialog-specific scripts driven by its spec: `figma/build-dialog.js` (builds the set; with `only` it builds a small test) and `figma/dialog-add-sizes.js` (adds sizes by copying a variant, so slots carry over). See `docs/gaps/dialog.gaps.json` R2 and R3.
+- Figma slots: the plugin API can create them (`addComponentProperty(name, "SLOT", "")`, then `componentPropertyReferences = { slotContentId }` on the frame); `build-dialog.js` doesn't yet, so Dialog's were made by hand. The plugin's `clone()` drops component-property links (text, booleans, slots): copy them from the source.
 - `::placeholder` is a manifest state, and every declaration inside it is applied to the whole box. That's right for `color` (the text fill) but would misdraw a border or background put inside `::placeholder`.
 - Combinations code can produce but probably shouldn't (a disabled input still matches `:hover` when the recipe doesn't use `:not(:disabled)`) aren't drawn; log them as gaps.
 - The ring radius (border radius + offset + width) is a literal: Figma can't bind an expression.
