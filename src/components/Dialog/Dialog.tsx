@@ -16,9 +16,17 @@ import { Dialog as ChakraDialog, Portal } from "@chakra-ui/react";
  */
 export type DialogInitialFocus = "first" | "heading" | "dialog";
 
+/**
+ * Width of the dialog. sm (400px) suits confirmations, md (560px) is the
+ * default, lg (800px) suits forms and richer content. All three shrink to
+ * fit small screens. full covers the whole viewport.
+ */
+export type DialogSize = "sm" | "md" | "lg" | "full";
+
 interface DialogBaseProps {
   isOpen: boolean;
   onClose: () => void;
+  size?: DialogSize;
   /** Pinned below the body; stays visible when the body scrolls. */
   footer?: React.ReactNode;
   initialFocus?: DialogInitialFocus;
@@ -57,6 +65,7 @@ export function Dialog({
   title,
   description,
   footer,
+  size = "md",
   role = "dialog",
   initialFocus = "first",
   initialFocusRef,
@@ -90,6 +99,7 @@ export function Dialog({
         if (!details.open) onClose();
       }}
       role={role}
+      size={size}
       initialFocusEl={getInitialFocus}
     >
       <Portal>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Dialog } from "../components/Dialog/Dialog";
+import { Dialog, type DialogSize } from "../components/Dialog/Dialog";
 import { Button } from "../components/Button/Button";
 import { Input } from "../components/Input/Input";
 
@@ -23,6 +23,7 @@ function ConfirmDialogDemo() {
         isOpen={open}
         onClose={() => setOpen(false)}
         title="Confirm action"
+        size="sm"
         role="alertdialog"
         description="Are you sure you want to proceed? This action cannot be undone."
         initialFocusRef={cancelRef}
@@ -109,7 +110,43 @@ function LongContentDemo() {
   );
 }
 
+/** One trigger per size. */
+function SizesDemo() {
+  // Size is kept after closing so the exit animation runs at the same size.
+  const [open, setOpen] = useState(false);
+  const [size, setSize] = useState<DialogSize>("md");
+  const sizes: DialogSize[] = ["sm", "md", "lg", "full"];
+  return (
+    <>
+      <div style={{ display: "flex", gap: 12 }}>
+        {sizes.map((s) => (
+          <Button
+            key={s}
+            variant="secondary"
+            onClick={() => {
+              setSize(s);
+              setOpen(true);
+            }}
+          >
+            Open {s}
+          </Button>
+        ))}
+      </div>
+      <Dialog
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        size={size}
+        title={`Size: ${size}`}
+        description="sm suits confirmations, md is the default, lg suits forms and richer content, and full covers the viewport."
+        footer={<Button onClick={() => setOpen(false)}>Close</Button>}
+      />
+    </>
+  );
+}
+
 export const Interactive: Story = { render: () => <ConfirmDialogDemo /> };
+
+export const Sizes: Story = { render: () => <SizesDemo /> };
 
 export const NoTitle: Story = { render: () => <NoTitleDemo /> };
 

@@ -7,6 +7,14 @@ import { dialogAnatomy } from "@chakra-ui/react/anatomy";
 //
 // --layer-index is set by Chakra/Zag on stacked dialogs, so a dialog opened
 // from another dialog sits above it.
+//
+// Animations: Chakra keeps the dialog mounted until its closing animation
+// ends, so every animationName used here must exist in system.ts keyframes,
+// or closing would never finish. Reduced motion keeps the fade but drops
+// the movement.
+const enter = { animationDuration: "200ms", animationTimingFunction: "cubic-bezier(0.2, 0, 0, 1)" };
+const exit = { animationDuration: "150ms", animationTimingFunction: "cubic-bezier(0.3, 0, 1, 1)" };
+
 export const dialogRecipe = defineSlotRecipe({
   slots: dialogAnatomy.keys(),
   className: "ds-dialog",
@@ -17,6 +25,8 @@ export const dialogRecipe = defineSlotRecipe({
       backgroundColor: "var(--ds-dialog-overlay-bg)",
       opacity: 0.5,
       zIndex: "calc(var(--ds-dialog-z-index) + var(--layer-index, 0))",
+      "&[data-state=open]": { animationName: "ds-fade-in", ...enter },
+      "&[data-state=closed]": { animationName: "ds-fade-out", ...exit },
     },
     positioner: {
       position: "fixed",
@@ -35,13 +45,18 @@ export const dialogRecipe = defineSlotRecipe({
       // No global reset is loaded, so include padding in maxHeight explicitly.
       boxSizing: "border-box",
       width: "100%",
-      maxWidth: "560px",
       maxHeight: "100%",
       backgroundColor: "var(--ds-dialog-bg)",
       borderRadius: "var(--ds-dialog-border-radius)",
       padding: "var(--ds-dialog-padding)",
       boxShadow: "var(--ds-dialog-shadow)",
       outline: "none",
+      "&[data-state=open]": { animationName: "ds-dialog-in", ...enter },
+      "&[data-state=closed]": { animationName: "ds-dialog-out", ...exit },
+      "@media (prefers-reduced-motion: reduce)": {
+        "&[data-state=open]": { animationName: "ds-fade-in" },
+        "&[data-state=closed]": { animationName: "ds-fade-out" },
+      },
     },
     header: {
       flexShrink: 0,
@@ -100,5 +115,26 @@ export const dialogRecipe = defineSlotRecipe({
       gap: "var(--ds-space-3)",
       paddingTop: "var(--ds-space-6)",
     },
+  },
+  variants: {
+    // sm/md/lg cap the width and shrink to fit small screens (the
+    // positioner keeps a margin). full covers the whole viewport.
+    size: {
+      sm: { content: { maxWidth: "var(--ds-dialog-max-width-sm)" } },
+      md: { content: { maxWidth: "var(--ds-dialog-max-width-md)" } },
+      lg: { content: { maxWidth: "var(--ds-dialog-max-width-lg)" } },
+      full: {
+        positioner: { padding: 0 },
+        content: {
+          maxWidth: "100%",
+          height: "100%",
+          borderRadius: 0,
+          boxShadow: "none",
+        },
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
   },
 });
