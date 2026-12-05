@@ -1,0 +1,80 @@
+{
+  "component": "Button",
+  "date": "2026-12-05",
+  "source": "src/components/Button/recipe.ts",
+  "figma": {
+    "file": "Chakra <> Github Sync",
+    "page": "Button v2",
+    "componentSet": "Button (72 variants)"
+  },
+  "status": "Built: all values bound, sizes match Storybook",
+  "summary": "The Figma Button is rebuilt from the recipe and every value is bound to a variable. The gaps below are where the recipe uses a literal, where the browser decides because nothing in code does, or where Figma can't represent what code does.",
+  "groups": [
+    {
+      "title": "Token coverage",
+      "description": "Values in the recipe that are literals, or that skip the component token layer.",
+      "gaps": [
+        { "id": "T1", "kind": "Code", "severity": "Med", "item": "Border width", "current": "`border: 2px solid transparent` is a literal. Figma stroke weight is set to 2 by hand.", "opportunity": "Add a `border-width-2` base token and a `button-border-width` component token. Figma can bind stroke weight." },
+        { "id": "T2", "kind": "Code", "severity": "Low", "item": "Gap", "current": "`gap: var(--ds-space-2)` uses a base token directly, skipping the component layer.", "opportunity": "Add `button-gap`. Needed once icons exist." },
+        { "id": "T3", "kind": "Both", "severity": "Med", "item": "Line height", "current": "`lineHeight: 1` is a literal. The `line-height-*` tokens are never used.", "opportunity": "Add `line-height-none: 1` and `button-line-height`. Figma represents it in the `Button/*` text styles as a percentage." },
+        { "id": "T4", "kind": "Code", "severity": "Low", "item": "Focus ring width and offset", "current": "`outline: 2px` and `outlineOffset: 2px` are literals. The Figma ring radius (10) is derived by hand.", "opportunity": "Add semantic `focus-ring-width` and `focus-ring-offset` tokens, shared with Input." },
+        { "id": "T5", "kind": "Code", "severity": "Med", "item": "Secondary and Ghost hover", "current": "Both use the semantic `color-action-primary-subtle` directly. There is no button token.", "opportunity": "Add `button-bg-secondary-hover` and `button-bg-ghost-hover`, so the variants can diverge later." },
+        { "id": "T6", "kind": "Both", "severity": "Med", "item": "Active state", "current": "Primary uses a color token. Danger uses the hover color at 90% opacity. Secondary and Ghost use the subtle color at 80%. Opacity also fades the label and border.", "opportunity": "Add `color-danger-active` and `button-bg-*-active` tokens, and drop the opacity. One pattern for all variants, and labels keep their contrast." },
+        { "id": "T7", "kind": "Code", "severity": "Low", "item": "Transparent fills", "current": "`transparent` is a literal for Secondary and Ghost backgrounds and for every unused border.", "opportunity": "Fine as-is. Optionally add a `color-transparent` token so audits read as fully tokenized." },
+        { "id": "T8", "kind": "Code", "severity": "Low", "item": "Transition", "current": "`150ms ease` is a literal.", "opportunity": "Add motion tokens (`duration-fast`, `easing-standard`). There is nothing to bind in Figma." }
+      ]
+    },
+    {
+      "title": "Decided by the browser or Chakra",
+      "description": "Things nothing in code sets, so the browser or Chakra fills them in.",
+      "gaps": [
+        { "id": "B1", "kind": "Browser", "severity": "High", "item": "Font family", "current": "No font-family token exists. Buttons render in Arial, the browser's default button font, and other browsers may differ.", "opportunity": "Add `font-family-body` and `button-font-family`. In Figma, switch the three `Button/*` text styles to that family." },
+        { "id": "B2", "kind": "Browser", "severity": "High", "item": "Font weight", "current": "Code asks for 600. Arial has no 600, so the browser and Figma both fall back to Arial Bold (700). The weight variable is bound in the `Button/*` text styles, but what renders is 700.", "opportunity": "Fixed by B1: pick a family with a real 600 weight. The binding is already in place, so the text styles pick it up." },
+        { "id": "B3", "kind": "Browser", "severity": "Med", "item": "Chakra defaults are off", "current": "`createSystem(config)` doesn't load Chakra's `defaultConfig`: no reset CSS, no global styles, no Chakra tokens, no `_icon`/`_hover` shorthands.", "opportunity": "Decide on purpose: stay lean and add our own reset and global styles, or adopt `defaultConfig`. Document the choice." },
+        { "id": "B4", "kind": "Browser", "severity": "Low", "item": "Letter spacing", "current": "Not set, so the browser uses its default (`normal`). Figma text styles use 0%.", "opportunity": "Add a `letter-spacing` token if the chosen font needs one." }
+      ]
+    },
+    {
+      "title": "Figma limits",
+      "description": "Places where Figma can't represent what code does one-to-one.",
+      "gaps": [
+        { "id": "F1", "kind": "Figma", "severity": "Med", "item": "Unitless line-height variables", "current": "`line-height/*` are number variables (1.25, 1.5…). Figma reads a bound number as pixels, so they can't be bound.", "opportunity": "Sync rule: unitless line-height tokens become text styles (percentage), not variables, or are kept as reference only." },
+        { "id": "F2", "kind": "Figma", "severity": "Low", "item": "Focus outline", "current": "Figma has no outline-offset. The ring is an absolutely positioned frame with a hand-set radius.", "opportunity": "Accept as an approximation. Bind its width and offset once T4 exists." },
+        { "id": "F3", "kind": "Figma", "severity": "Med", "item": "Variable scopes", "current": "All 138 variables are set to \"all scopes\", so padding variables show up in color pickers, and so on.", "opportunity": "Scope them: padding and gap to Gap, radius to Corner radius, font size to Font size, background colors to Fill, text colors to Text fill, border colors to Stroke." }
+      ]
+    },
+    {
+      "title": "Repo and sync",
+      "description": "Findings outside the Button recipe that affect parity.",
+      "gaps": [
+        { "id": "R1", "kind": "Code", "severity": "Med", "item": "App doesn't load tokens", "current": "`src/main.tsx` never imports `build/css/tokens.css`. Only Storybook does, so in the app every `var(--ds-*)` is undefined.", "opportunity": "Import the tokens in `main.tsx`." },
+        { "id": "R2", "kind": "Code", "severity": "Low", "item": "18px root font size", "current": "`src/index.css` is leftover Vite starter styling (`font: 18px/145%`). Token px values assume 16px. Only affects the app.", "opportunity": "Remove the starter styles from `index.css`." },
+        { "id": "R3", "kind": "Figma", "severity": "Med", "item": "Alias drift", "current": "`dialog/overlay` points to `surface/default` (white), but code uses `surface/overlay` (near-black). `input/placeholder` points to `text/disabled`, but code uses `text/placeholder`.", "opportunity": "Re-point both in Figma and add an alias-parity check to token sync." },
+        { "id": "R4", "kind": "Both", "severity": "Low", "item": "Name mismatches", "current": "Code `button-focus-ring-color` is Figma `button/focus-ring`, and `card-border-color` is `card/border`.", "opportunity": "Sync matches by ID, so this is safe. Align the names so they can be mapped mechanically." }
+      ]
+    }
+  ],
+  "questions": [
+    { "title": "Danger focus ring is blue", "body": "The recipe has one focus-ring color, so a red Danger button gets a blue ring. Intentional, or should Danger get its own ring color?" },
+    { "title": "Disabled looks the same for every variant", "body": "Secondary loses its border and Ghost gains a gray background it never has when enabled. Keep one disabled look, or make it per variant?" },
+    { "title": "Secondary focus ring hugs its border", "body": "The 2px offset ring sits close to Secondary's 2px blue border and reads as one thick border. Consider a larger offset or a contrasting ring." },
+    { "title": "Active fades the label", "body": "The opacity-based active states (Secondary, Ghost, Danger) lower label contrast while pressed. See T6." }
+  ],
+  "loadingOptions": {
+    "problem": "When loading starts the button drops its children and shows `loadingText` (default \"Loading…\"), so its width changes. A \"dude\" button is 74px wide and \"Loading…\" is 114px (measured in Storybook), a 40px jump that shifts anything beside it.",
+    "options": [
+      { "title": "Overlay a spinner, keep the label", "body": "Hide the label's text but keep its space, and put a spinner centered on top. Width never changes. `loadingText` becomes an accessible label for screen readers. Chakra's built-in Button works this way. Needs a spinner and a `button-spinner-size` token.", "recommended": true },
+      { "title": "Spinner next to the label", "body": "Show a spinner before the label and keep the text. The button grows by the icon width plus the gap, a small and predictable jump. Builds on icon sizing.", "recommended": false },
+      { "title": "Keep loadingText, lock the width", "body": "Measure the width before loading starts and set it as a minimum. That stops the jump, but long loading text gets cramped and short text leaves empty space.", "recommended": false }
+    ]
+  },
+  "nextSteps": [
+    "Choose the product font family (B1, B2), then update the `Button/*` text styles.",
+    "Add the missing button tokens (T1–T6), sync them, and re-run the builder to bind them.",
+    "Scope all Figma variables (F3).",
+    "Fix the alias drift in Figma (R3).",
+    "Redesign the loading state (recommended: overlay spinner).",
+    "Add icon support in code: size `& svg` per button size with `button-icon-size-*` tokens, then add the `Icon start` and `Icon end` props in Figma.",
+    "Turn this process into a reusable skill (recipe → manifest → Figma build → report)."
+  ]
+}

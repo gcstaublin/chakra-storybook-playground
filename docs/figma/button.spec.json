@@ -1,0 +1,38 @@
+{
+  "$schema": "../../.claude/skills/component-to-figma/reference/spec-format.md",
+  "component": "Button",
+  "code": "src/components/Button/Button.tsx",
+  "figma": {
+    "page": "Button v2",
+    "section": "Button",
+    "componentSet": "Button",
+    "description": "Built from src/components/Button/recipe.ts. Lowercase props are 1:1 with code; Capitalized props (State, Label) are Figma-only."
+  },
+  "font": {
+    "family": "Arial",
+    "style": "Bold",
+    "why": "No font-family token; Storybook renders the browser default button font (Arial). Weight 600 resolves to Arial Bold."
+  },
+  "textStyles": { "axis": "size", "name": "Button/{size}" },
+  "label": { "default": "Button" },
+  "props": [
+    { "name": "variant", "kind": "axis", "axis": "variant" },
+    { "name": "size", "kind": "axis", "axis": "size" },
+    { "name": "disabled", "kind": "boolean", "default": false },
+    { "name": "isLoading", "kind": "boolean", "default": false },
+    { "name": "State", "kind": "figma-only" }
+  ],
+  "textProps": [
+    { "name": "Label", "default": "Button" },
+    { "name": "loadingText", "default": "Loading…" }
+  ],
+  "states": [
+    { "manifest": "default", "set": { "State": "Default" }, "text": "Label" },
+    { "manifest": "hover", "set": { "State": "Hover" }, "text": "Label" },
+    { "manifest": "active+hover", "set": { "State": "Active" }, "text": "Label" },
+    { "manifest": "focus", "set": { "State": "Focus" }, "text": "Label" },
+    { "manifest": "disabled", "set": { "State": "Default", "disabled": true }, "text": "Label" },
+    { "manifest": "disabled", "set": { "State": "Default", "isLoading": true }, "text": "loadingText", "why": "Button.tsx sets disabled={disabled || isLoading} and renders loadingText ?? \"Loading…\" instead of children." }
+  ],
+  "grid": { "rows": ["variant", "size"], "columnLabels": ["State=Default", "State=Hover", "State=Active", "State=Focus", "disabled=true", "isLoading=true"] }
+}
