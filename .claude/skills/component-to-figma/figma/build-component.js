@@ -25,6 +25,7 @@ async function resolveNumber(id) {
   }
 }
 const fontName = { family: PLAN.font.family, style: PLAN.font.style };
+const LAYOUT = PLAN.layout ?? {};
 await figma.loadFontAsync(fontName);
 
 // Page and section
@@ -40,6 +41,7 @@ for (const ts of PLAN.textStyles) {
   if (!st) { st = figma.createTextStyle(); st.name = ts.name; }
   st.fontName = fontName;
   if (ts.lineHeightPercent != null) st.lineHeight = { unit: "PERCENT", value: ts.lineHeightPercent };
+  else if (ts.lineHeightAuto) st.lineHeight = { unit: "AUTO" };
   st.letterSpacing = { unit: "PERCENT", value: 0 };
   if (ts.fontSize) st.setBoundVariable("fontSize", await V(ts.fontSize));
   let weightNote = "font weight bound";
@@ -55,7 +57,7 @@ for (const ts of PLAN.textStyles) {
       }
     } catch (e) { weightNote = `font weight NOT bound: ${String(e).slice(0, 80)}`; report.warnings.push(`${ts.name}: ${weightNote}`); }
   }
-  st.description = `${PLAN.component} label. Built from code by component-to-figma. ${weightNote}. Font: ${PLAN.font.why ?? ""}`;
+  st.description = `${PLAN.component} text. Built from code by component-to-figma. ${weightNote}. Font: ${PLAN.font.why ?? ""}`;
   styleIds[ts.name] = st.id;
 }
 
@@ -74,7 +76,7 @@ for (const v of PLAN.variants) {
   comp.name = v.name;
   comp.layoutMode = "HORIZONTAL";
   comp.primaryAxisSizingMode = "AUTO"; comp.counterAxisSizingMode = "AUTO";
-  comp.primaryAxisAlignItems = "CENTER"; comp.counterAxisAlignItems = "CENTER";
+  comp.primaryAxisAlignItems = LAYOUT.align === "start" ? "MIN" : "CENTER"; comp.counterAxisAlignItems = "CENTER";
   comp.clipsContent = false;
   const pad = { top: "paddingTop", right: "paddingRight", bottom: "paddingBottom", left: "paddingLeft" };
   for (const [k, field] of Object.entries(pad)) if (v.padding[k]) comp.setBoundVariable(field, await V(v.padding[k]));
@@ -91,11 +93,36 @@ for (const v of PLAN.variants) {
   if (v.opacity !== 1) comp.opacity = v.opacity;
 
   const t = figma.createText();
-  t.name = "label";
+  t.name = v.textLayer ?? "label";
   await t.setTextStyleIdAsync(styleIds[v.textStyle]);
   t.characters = v.text;
   if (v.textFill) t.fills = [await paint(v.textFill)];
-  comp.appendChild(t);
+  // spec.layout.width: fixed-width component (CSS width: 100% etc.); the text fills it.
+  // spec.layout.overflow: "clip" (default; what <input> does: one line, cut off, no ellipsis)
+  // or "ellipsis" (text-overflow: ellipsis). Clip = a no-wrap text inside a clipping frame,
+  // so the component never grows taller and the focus ring (outside the box) isn't clipped.
+  if (LAYOUT.width) {
+    comp.primaryAxisSizingMode = "FIXED";
+    comp.resize(LAYOUT.width, comp.height);
+    t.textAlignHorizontal = LAYOUT.align === "start" ? "LEFT" : "CENTER";
+    if ((LAYOUT.overflow ?? "clip") === "clip") {
+      const box = figma.createFrame();
+      box.name = "text-clip";
+      box.layoutMode = "HORIZONTAL";
+      box.primaryAxisSizingMode = "FIXED"; box.counterAxisSizingMode = "AUTO";
+      box.primaryAxisAlignItems = LAYOUT.align === "start" ? "MIN" : "CENTER";
+      box.fills = []; box.clipsContent = true;
+      comp.appendChild(box);
+      box.layoutGrow = 1;
+      box.appendChild(t);
+      t.textAutoResize = "WIDTH_AND_HEIGHT";
+    } else {
+      comp.appendChild(t);
+      t.layoutGrow = 1;
+      t.textAutoResize = "HEIGHT";
+      t.textTruncation = "ENDING"; t.maxLines = 1;
+    }
+  } else comp.appendChild(t);
 
   if (v.ring) {
     const ring = figma.createFrame();
@@ -123,11 +150,13 @@ const keys = {};
 for (const tp of PLAN.textProps) keys[tp.name] = set.addComponentProperty(tp.name, "TEXT", tp.default);
 for (const comp of set.children) {
   const v = PLAN.variants.find((x) => x.name === comp.name);
-  comp.findOne((n) => n.name === "label").componentPropertyReferences = { characters: keys[v.textProp] };
+  comp.findOne((n) => n.type === "TEXT" && n.name === (v.textLayer ?? "label")).componentPropertyReferences = { characters: keys[v.textProp] };
 }
 
 // Grid layout + axis labels
-const COL_W = 160, ROW_H = 80, PAD = 40;
+// Cells fit the largest variant (Button-sized components keep the 160 × 80 grid).
+const maxW = Math.max(...set.children.map((c) => c.width)), maxH = Math.max(...set.children.map((c) => c.height));
+const COL_W = Math.max(160, Math.ceil(maxW + 40)), ROW_H = Math.max(80, Math.ceil(maxH + 44)), PAD = 40;
 for (const comp of set.children) {
   const v = PLAN.variants.find((x) => x.name === comp.name);
   comp.x = PAD + v.col * COL_W; comp.y = PAD + v.row * ROW_H;

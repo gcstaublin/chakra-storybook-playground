@@ -20,12 +20,22 @@ for (const g of d.groups) {
   for (const x of g.gaps) L.push(`| ${x.id} | ${esc(x.item)} | ${esc(x.current)} | ${esc(x.opportunity)} | ${x.kind} | ${x.severity} |`);
   L.push("");
 }
-L.push("## Design questions", "");
-for (const q of d.questions) L.push(`- **${q.title}.** ${q.body}`);
-L.push("", "## Loading state: avoiding the width jump", "", d.loadingOptions.problem, "");
-d.loadingOptions.options.forEach((o, i) => L.push(`${i + 1}. **${o.title}**${o.recommended ? " _(recommended)_" : ""}: ${o.body}`));
-L.push("", "## Next steps", "");
-d.nextSteps.forEach((s, i) => L.push(`${i + 1}. ${s}`));
+if (d.questions?.length) {
+  L.push("## Design questions", "");
+  for (const q of d.questions) L.push(`- **${q.title}.** ${q.body}`);
+  L.push("");
+}
+// Same rule as figma/build-report.js: optionBlocks, or the older single loadingOptions block.
+const blocks = d.optionBlocks || (d.loadingOptions ? [{ title: "Loading state: avoiding the width jump", ...d.loadingOptions }] : []);
+for (const b of blocks) {
+  L.push(`## ${b.title}`, "", b.problem, "");
+  b.options.forEach((o, i) => L.push(`${i + 1}. **${o.title}**${o.recommended ? " _(recommended)_" : ""}: ${o.body}`));
+  L.push("");
+}
+if (d.nextSteps?.length) {
+  L.push("## Next steps", "");
+  d.nextSteps.forEach((s, i) => L.push(`${i + 1}. ${s}`));
+}
 L.push("", `_Generated from \`${input.split("/").slice(-3).join("/")}\`. Edit the JSON and regenerate; the Figma report is built from the same file._`, "");
 writeFileSync(output, L.join("\n"));
 console.log(`wrote ${output} (${all.length} gaps)`);

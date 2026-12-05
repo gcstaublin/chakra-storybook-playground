@@ -20,6 +20,8 @@ const manifest = read(args.manifest);
 const spec = read(args.spec);
 
 const NON_VISUAL = new Set(["display", "alignItems", "justifyContent", "cursor", "textDecoration", "transition"]);
+// Sizing that the spec's `layout` decides (Figma components need a concrete size).
+const LAYOUT_PROPS = new Set(["width", "minWidth", "maxWidth"]);
 const TEXT_PROPS = new Set(["fontSize", "fontWeight", "lineHeight", "letterSpacing", "fontFamily"]);
 const px = (s) => {
   const m = String(s ?? "").match(/(-?[\d.]+)px/);
@@ -39,6 +41,10 @@ function mapBox(styles, where) {
   const out = { fill: null, stroke: { variableId: null, weight: 0 }, padding: {}, gap: null, radius: null, radiusPx: null, opacity: 1, ring: null, textFill: null };
   for (const [prop, v] of Object.entries(styles)) {
     if (NON_VISUAL.has(prop) || TEXT_PROPS.has(prop)) continue;
+    if (LAYOUT_PROPS.has(prop)) {
+      if (!spec.layout?.width) note(where, prop, v, "sizing needs a concrete Figma width: set spec.layout.width");
+      continue;
+    }
     switch (prop) {
       case "backgroundColor":
       case "background":
@@ -105,42 +111,67 @@ function mapBox(styles, where) {
 }
 
 // Text styles: one per value of spec.textStyles.axis, from the default state.
-const tsAxis = spec.textStyles.axis;
+// With no axis (a component without variants), one style named spec.textStyles.name.
+// No line-height in the recipe → the browser's `normal`, which Figma's AUTO matches
+// (both come from the font's metrics); spec.textStyles.lineHeight can override.
+const tsAxis = spec.textStyles.axis ?? null;
 const textStyles = [];
-for (const value of manifest.axes[tsAxis] ?? [null]) {
+for (const value of (tsAxis && manifest.axes[tsAxis]) || [null]) {
   const e = manifest.entries.find((x) => x.state === "default" && (value === null || x.axes[tsAxis] === value));
   const s = e.styles;
   const lh = s.lineHeight ? (s.lineHeight.refs.length ? null : parseFloat(s.lineHeight.raw)) : null;
   if (s.lineHeight?.refs.length) note("textStyle", "lineHeight", s.lineHeight, "line-height token: Figma can't bind unitless line height; using the resolved value as a percentage");
+  let lineHeightPercent = lh != null ? lh * 100 : s.lineHeight?.refs.length ? parseFloat(s.lineHeight.refs[0].resolved) * 100 : null;
+  let lineHeightAuto = false;
+  if (lineHeightPercent == null) {
+    const o = spec.textStyles.lineHeight ?? "AUTO";
+    if (o === "AUTO") lineHeightAuto = true; else lineHeightPercent = Number(o);
+    note("textStyle", "lineHeight", { raw: null }, `no line-height in the recipe: the browser uses \`normal\`; text style uses ${o === "AUTO" ? "Figma Auto" : o + "%"}`);
+  }
   textStyles.push({
     key: value,
-    name: spec.textStyles.name.replace(`{${tsAxis}}`, value),
+    name: tsAxis ? spec.textStyles.name.replace(`{${tsAxis}}`, value) : spec.textStyles.name,
     fontSize: varOf(s.fontSize),
     fontWeight: varOf(s.fontWeight),
-    lineHeightPercent: lh != null ? lh * 100 : s.lineHeight?.refs.length ? parseFloat(s.lineHeight.refs[0].resolved) * 100 : null,
+    lineHeightPercent,
+    lineHeightAuto,
   });
 }
 
 // Variants: every axis combination × every spec state.
 const combos = Object.entries(manifest.axes).reduce((acc, [axis, values]) => acc.flatMap((c) => values.map((v) => ({ ...c, [axis]: v }))), [{}]);
-const rowKey = (c) => spec.grid.rows.map((r) => c[r]).join(" / ");
-const rows = [...new Set(combos.map(rowKey))];
+// grid.rows may name recipe axes or spec props set per state (e.g. isInvalid, Content).
+// A row label shows axis values bare ("solid / md") and other props as "name=value".
+// Columns are each row's variants in spec.states order.
+const propValue = (name, combo, st) => {
+  const p = spec.props.find((x) => x.name === name);
+  if (p?.kind === "axis" || (!p && name in combo)) return combo[p?.axis ?? name];
+  return st.set[name] ?? p?.default ?? "Default";
+};
+const rowKey = (combo, st) =>
+  spec.grid.rows.map((r) => (spec.props.find((x) => x.name === r)?.kind === "axis" || r in combo ? propValue(r, combo, st) : `${r}=${propValue(r, combo, st)}`)).join(" / ");
+const rows = [];
+const colCount = {};
 const variants = [];
 for (const combo of combos) {
-  spec.states.forEach((st, col) => {
+  spec.states.forEach((st) => {
+    const rk = rowKey(combo, st);
+    if (!rows.includes(rk)) rows.push(rk);
+    const col = (colCount[rk] = (colCount[rk] ?? -1) + 1);
     const entry = manifest.entries.find((e) => e.state === st.manifest && Object.entries(combo).every(([k, v]) => e.axes[k] === v));
     if (!entry) throw new Error(`Manifest has no state "${st.manifest}" for ${JSON.stringify(combo)}`);
-    const where = `${rowKey(combo)} / ${JSON.stringify(st.set)}`;
+    const where = `${rk} / ${JSON.stringify(st.set)}`;
     const props = spec.props.map((p) => {
       const value = p.kind === "axis" ? combo[p.axis] : st.set[p.name] ?? p.default ?? "Default";
       return `${p.name}=${value}`;
     });
     variants.push({
       name: props.join(", "),
-      row: rows.indexOf(rowKey(combo)),
+      row: rows.indexOf(rk),
       col,
       textStyle: textStyles.find((t) => t.key === (combo[tsAxis] ?? null)).name,
       textProp: st.text,
+      textLayer: spec.textProps.find((t) => t.name === st.text).layer ?? "label",
       text: spec.textProps.find((t) => t.name === st.text).default,
       ...mapBox(entry.styles, where),
     });
@@ -152,6 +183,7 @@ const plan = {
   component: spec.component,
   figma: spec.figma,
   font: spec.font,
+  layout: spec.layout ?? {},
   textStyles,
   textProps: spec.textProps,
   grid: { rows, columnLabels: spec.grid.columnLabels },

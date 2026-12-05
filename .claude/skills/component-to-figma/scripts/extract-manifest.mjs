@@ -142,6 +142,7 @@ const axes = Object.fromEntries(Object.entries(recipe.variants ?? {}).map(([k, v
 const combos = Object.entries(axes).reduce((acc, [axis, values]) => acc.flatMap((c) => values.map((v) => ({ ...c, [axis]: v }))), [{}]);
 const baseDecls = flatten(recipe.base, [], "base");
 const IMPLIES = { active: ["hover"] }; // pressing implies hovering, so hover rules still apply while active
+const PERSISTENT = new Set(["invalid", "placeholder"]); // states that combine with any interaction state
 
 const entries = [];
 const stateKeys = new Map();
@@ -149,9 +150,20 @@ for (const combo of combos) {
   const decls = [...baseDecls, ...Object.entries(combo).flatMap(([axis, val]) => flatten(recipe.variants[axis][val], [], `${axis}.${val}`))];
   const sets = [[], ...decls.map((d) => d.conditions).filter((c) => c.length)];
   const uniq = new Map();
-  for (const s of sets) {
+  const addSet = (s) => {
     const full = [...new Set(s.flatMap((c) => [c, ...(IMPLIES[c] ?? [])]))].sort();
-    uniq.set(full.join("+"), full);
+    if (!uniq.has(full.join("+"))) uniq.set(full.join("+"), full);
+  };
+  for (const s of sets) addSet(s);
+  // Persistent conditions (invalid, placeholder showing) coexist with every interaction
+  // state, even when no selector names the pair (an invalid input can still be hovered).
+  // Cross each subset of them with each interaction set seen, so the spec can draw
+  // e.g. hover+invalid. Recipes without persistent conditions get no extra states.
+  const persistent = [...new Set(sets.flat().filter((c) => PERSISTENT.has(c)))];
+  if (persistent.length) {
+    const interactions = [...new Map([...uniq.values()].map((s) => s.filter((c) => !PERSISTENT.has(c))).map((s) => [s.join("+"), s])).values()];
+    const subsets = persistent.reduce((acc, c) => acc.flatMap((x) => [x, [...x, c]]), [[]]);
+    for (const p of subsets) for (const i of interactions) addSet([...i, ...p]);
   }
   for (const [key, set] of uniq) {
     const stateName = key || "default";

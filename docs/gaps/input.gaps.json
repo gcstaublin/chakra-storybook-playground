@@ -1,0 +1,97 @@
+{
+  "component": "Input",
+  "date": "2026-12-05",
+  "source": "src/components/Input/recipe.ts",
+  "figma": {
+    "file": "Chakra <> Github Sync",
+    "page": "Input v2",
+    "componentSet": "Input (16 variants)"
+  },
+  "status": "Built: all values bound; height 36 vs 36.5 (Figma rounds text to whole px)",
+  "summary": "The Figma Input is rebuilt from the recipe with every color, padding, radius and font size bound to a variable. The biggest gaps are in code, not Figma: `width: 100%` with content-box sizing makes the input 26px wider than its container, long text is cut off with no ellipsis, and there is no way to add an icon.",
+  "groups": [
+    {
+      "title": "Token coverage",
+      "description": "Values in the recipe that are literals.",
+      "gaps": [
+        { "id": "T1", "kind": "Code", "severity": "Med", "item": "Border width", "current": "`border: 1px solid …` is a literal. Figma stroke weight is set to 1 by hand. (Button has the same gap at 2px.)", "opportunity": "Add a `border-width-1` base token and an `input-border-width` component token. Figma can bind stroke weight." },
+        { "id": "T2", "kind": "Code", "severity": "Med", "item": "Focus ring width", "current": "`boxShadow: 0 0 0 3px …` is a literal, in both the focus and invalid-focus rules. The Figma ring radius (9 = 6 + 3) is derived by hand.", "opportunity": "Use the shared `focus-ring-width` token proposed for Button (T4 there), so Button and Input rings come from one place." },
+        { "id": "T3", "kind": "Both", "severity": "Med", "item": "Disabled opacity", "current": "`opacity: 0.5` is a literal. It fades the whole input, including the placeholder, which is already low contrast (see questions).", "opportunity": "Add a semantic `opacity-disabled` token shared by all components, or replace opacity with disabled color tokens (`input-bg-disabled`, `input-color-disabled`) so text keeps a known contrast." },
+        { "id": "T4", "kind": "Code", "severity": "Low", "item": "Transition", "current": "`150ms ease` is a literal.", "opportunity": "Add motion tokens (`duration-fast`, `easing-standard`), shared with Button. There is nothing to bind in Figma." }
+      ]
+    },
+    {
+      "title": "Decided by the browser or Chakra",
+      "description": "Things nothing in code sets, so the browser fills them in. Measured in Storybook.",
+      "gaps": [
+        { "id": "B1", "kind": "Code", "severity": "High", "item": "Input overflows its container", "current": "The input has `box-sizing: content-box` (no reset, see Button B3), so `width: 100%` plus 24px padding and 2px border makes it 346px wide in a 320px container. In the Default story the page scrolls sideways (1018px input in a 992px column).", "opportunity": "Add `boxSizing: \"border-box\"` to the recipe now, and a global border-box reset when the Chakra-defaults decision (Button B3) is made." },
+        { "id": "B2", "kind": "Code", "severity": "Med", "item": "Long text is cut off hard", "current": "A native input keeps one line and clips overflow with no ellipsis (`text-overflow: clip`). Figma mirrors this: the text sits in a clipping frame, so the height never changes.", "opportunity": "Add `textOverflow: \"ellipsis\"` to the recipe (browsers show it while the input isn't focused). Then set `layout.overflow` to `ellipsis` in `docs/figma/input.spec.json` and rebuild. See the overflow options." },
+        { "id": "B3", "kind": "Browser", "severity": "High", "item": "Font family", "current": "No font-family token exists. Inputs render in Arial 400, the browser default, and other browsers may differ.", "opportunity": "Same fix as Button B1: add `font-family-body` and `input-font-family`, then switch the `Input` text style." },
+        { "id": "B4", "kind": "Browser", "severity": "Med", "item": "Line height", "current": "Not set, so the browser uses `normal`, which comes from the font's metrics: 18.5px for Arial 16px, so the input is 36.5px tall. A different font changes the height.", "opportunity": "Add `input-line-height` (e.g. `line-height-normal`). Height then follows the token, not the font. Figma needs a percentage in the `Input` text style." },
+        { "id": "B5", "kind": "Browser", "severity": "Low", "item": "Letter spacing", "current": "Not set (`normal`). The Figma text style uses 0%.", "opportunity": "Add a `letter-spacing` token if the chosen font needs one." }
+      ]
+    },
+    {
+      "title": "Component API",
+      "description": "What the component can and can't do, found while mapping it to Figma props.",
+      "gaps": [
+        { "id": "A1", "kind": "Code", "severity": "Med", "item": "No icon slots", "current": "`Input` renders a bare `chakra.input`. The recipe has no slots and nothing in the repo uses Chakra's `InputGroup`, so there is no leading or trailing icon (search, clear, password toggle). Figma has no icon props, to match.", "opportunity": "Add icon support in code (see the icon options), with `input-icon-size` and `input-icon-gap` tokens, then add `Icon start` and `Icon end` props in Figma." },
+        { "id": "A2", "kind": "Code", "severity": "Med", "item": "Focus is shown only by box-shadow", "current": "The recipe sets `outline: none` and draws focus with `box-shadow`. Forced-colors mode (Windows High Contrast) removes box-shadows, so focus becomes invisible there.", "opportunity": "Keep the box-shadow but set `outline: 2px solid transparent` instead of `none`: invisible normally, drawn in forced colors. Or switch to an outline ring like Button." },
+        { "id": "A3", "kind": "Code", "severity": "Low", "item": "Disabled inputs still react to hover", "current": "`&:hover` isn't narrowed with `:not(:disabled)`, so a hovered disabled input gets the strong border. Figma doesn't draw this combination.", "opportunity": "Use `&:hover:not(:disabled)`, as Button does." }
+      ]
+    },
+    {
+      "title": "Figma limits",
+      "description": "Places where Figma can't represent what code does one-to-one.",
+      "gaps": [
+        { "id": "F1", "kind": "Figma", "severity": "Low", "item": "Half-pixel height", "current": "Figma rounds the height of text that grows to fit to whole pixels: 18.5px becomes 18 (Auto) or 19. The input is 36px in Figma and 36.5px in the browser.", "opportunity": "Accept. Fixed by B4 if the line-height token gives a whole-pixel line." },
+        { "id": "F2", "kind": "Figma", "severity": "Low", "item": "Width: 100%", "current": "Figma components need a size, so every variant is 320px (the AllStates story container). Code fills its parent.", "opportunity": "In layouts, set instances to Fill container. Nothing to change in code." },
+        { "id": "F3", "kind": "Figma", "severity": "Low", "item": "Focus ring frame", "current": "`box-shadow: 0 0 0 3px` is drawn as an absolutely positioned ring frame with a hand-set radius (9).", "opportunity": "Accept. Bind the stroke width once T2 exists." },
+        { "id": "F4", "kind": "Figma", "severity": "Low", "item": "Placeholder vs. value", "current": "Code shows the placeholder only while the input is empty. Figma uses a `Content` variant (placeholder | value), each with its own text property, which doubles the variants (8 → 16).", "opportunity": "Accepted on purpose: designers keep a custom placeholder and value through any variant swap." }
+      ]
+    },
+    {
+      "title": "Repo and sync",
+      "description": "Findings outside the Input recipe that affect parity.",
+      "gaps": [
+        { "id": "R1", "kind": "Figma", "severity": "Med", "item": "Placeholder alias drift (still open)", "current": "Figma `input/placeholder` still aliases `color/text/disabled`; code uses `color-text-placeholder`. Both resolve to the same gray today, so nothing looks wrong yet. First reported as Button R3.", "opportunity": "Re-point `input/placeholder` to `color/text/placeholder` and add an alias-parity check to token sync." },
+        { "id": "R2", "kind": "Figma", "severity": "Low", "item": "Variable scopes (still open)", "current": "All `input/*` variables are \"all scopes\". First reported as Button F3.", "opportunity": "Scope them as proposed in the Button report." }
+      ]
+    }
+  ],
+  "questions": [
+    { "title": "Invalid inputs give no hover feedback", "body": "`[data-invalid]` comes after `:hover` in the recipe, so the red border wins and hovering an invalid input changes nothing. Intentional?" },
+    { "title": "Disabled and invalid at once", "body": "A disabled invalid input shows the red border at 50% opacity. Keep the error visible when disabled, or drop it?" },
+    { "title": "Two focus-ring styles", "body": "Button uses a 2px outline with a 2px offset; Input uses a 3px box-shadow with no offset. Pick one focus style for the system?" },
+    { "title": "Placeholder contrast", "body": "`color-text-placeholder` on white is roughly 2.7:1, and about half that when disabled. Placeholders aren't required to meet 4.5:1, but should carry no essential information at this contrast." }
+  ],
+  "optionBlocks": [
+    {
+      "title": "Long text: from hard cut-off to ellipsis",
+      "problem": "Text longer than the input is cut off mid-letter at the padding edge (B2). Readers can't tell the value continues.",
+      "options": [
+        { "title": "Ellipsis when not focused", "body": "Add `textOverflow: \"ellipsis\"` (with `whiteSpace: \"nowrap\"` and `overflow: \"hidden\"`) to the recipe. Browsers show \"…\" while the input isn't focused and scroll normally while editing. One recipe line; Figma switches `layout.overflow` to `ellipsis`.", "recommended": true },
+        { "title": "Fade at the edge", "body": "A mask gradient over the last 16px hints that text continues without hiding characters. More CSS, and Figma would need a gradient layer.", "recommended": false },
+        { "title": "Keep the hard cut-off", "body": "Native behavior. No change, but long values look broken in read-only and disabled states.", "recommended": false }
+      ]
+    },
+    {
+      "title": "Icons: how to add leading and trailing icons",
+      "problem": "Input has no slots (A1), so search, clear and password-visibility icons can't be built from the system.",
+      "options": [
+        { "title": "Wrap with Chakra InputGroup", "body": "Use Chakra's `InputGroup` with `startElement` / `endElement`, which pads the input for the icon. Smallest change, follows Chakra. Needs `input-icon-size` and padding tokens.", "recommended": true },
+        { "title": "Own slot recipe", "body": "Turn Input into a slot recipe (root, field, start, end). Full control, but the skill's builder and the manifest need slot support first.", "recommended": false },
+        { "title": "Keep Input bare", "body": "Let product teams position icons themselves. No work now, but every team solves padding and alignment again.", "recommended": false }
+      ]
+    }
+  ],
+  "nextSteps": [
+    "Fix B1: add `boxSizing: \"border-box\"` to the recipe so the input fits its container.",
+    "Fix B2: add `textOverflow: \"ellipsis\"` to the recipe, then set `layout.overflow` to `ellipsis` in the spec and rebuild.",
+    "Fix A2 and A3 in the recipe: a transparent outline for forced colors, and `:hover:not(:disabled)`.",
+    "Re-point `input/placeholder` in Figma (R1).",
+    "Add `border-width-1`, `focus-ring-width` and `opacity-disabled` tokens (T1–T3), shared with Button, and bind them in Figma.",
+    "Decide on a font family and line height (B3, B4) for Button and Input together.",
+    "Decide on icon support (A1) and build it in code before adding `Icon start` / `Icon end` in Figma."
+  ]
+}
