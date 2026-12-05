@@ -17,6 +17,9 @@
 | `boxShadow: 0 0 0 Npx var(--x)` | Same ring frame, offset 0 | Other shadows are not translated (logged as unmapped) |
 | `opacity: n` | Component layer opacity | Fades the label and border too |
 | `display`, `alignItems`, `justifyContent` | Auto layout, centered | Not tracked as gaps |
+| `width`, `minWidth`, `maxWidth` | Fixed component width from `spec.layout.width`; text fills it | Figma components need a size. Logged as unmapped if the spec has no `layout.width`. |
+| no `lineHeight` | Text style line height `AUTO` (or `spec.textStyles.lineHeight`) | The browser uses `normal` from the font metrics (Arial 16px → 18.5px). Figma Auto rounds the text height to whole px (18), so heights can be 0.5px off. |
+| text wider than the box (`<input>`) | `layout.overflow: "clip"`: a no-wrap text inside a `text-clip` frame that clips; `"ellipsis"`: Figma truncation, 1 line | Matches `text-overflow: clip` / `ellipsis`. The component's own clipping stays off so the focus ring outside it shows. |
 | `cursor`, `transition`, `textDecoration` | Not represented | Logged as non-visual literals |
 
 ## State resolution
@@ -25,4 +28,5 @@
 - A rule with `:disabled` (or `[aria-disabled=true]`) is the disabled state even if it also says `:hover`.
 - Active implies Hover: while pressed, the pointer is over the element, so hover rules still apply and active rules win where both set a property.
 - Within a state, rules apply in order of how many conditions they have, then source order, which approximates CSS specificity for recipes.
+- Persistent conditions (`invalid`, `placeholder`) combine with every interaction state, including combinations no selector names (`hover+invalid`). Resolution is the same ordering, so `[data-invalid]` written after `:hover` wins over it.
 - Component-level states the recipe can't see (e.g. `isLoading` → disabled look + `loadingText`) are declared in the spec's `states`, pointing at a manifest state.

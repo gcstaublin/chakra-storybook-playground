@@ -1,0 +1,58 @@
+{
+  "$schema": "../../.claude/skills/component-to-figma/reference/spec-format.md",
+  "component": "Input",
+  "code": "src/components/Input/Input.tsx",
+  "figma": {
+    "page": "Input v2",
+    "section": "Input",
+    "componentSet": "Input",
+    "description": "Built from src/components/Input/recipe.ts. Lowercase props are 1:1 with code (isInvalid, disabled, placeholder, value); Capitalized props (State, Content) are Figma-only. Content picks which text shows; both texts are kept as instance properties, so a custom placeholder and value survive any variant swap. Code width is 100% of the container; resize instances to fit."
+  },
+  "font": {
+    "family": "Arial",
+    "style": "Regular",
+    "why": "No font-family token; Storybook renders the browser default input font (Arial 400). No line-height in the recipe, so the browser uses `normal` (18.5px at 16px); Figma Auto is the closest match but rounds the text to 18px, so Figma is 36px tall against 36.5px."
+  },
+  "textStyles": { "axis": null, "name": "Input", "lineHeight": "AUTO" },
+  "layout": {
+    "width": 320,
+    "align": "start",
+    "overflow": "clip",
+    "why": "Recipe width is 100%; 320 is the AllStates story container. Text is left-aligned and, like a native <input>, stays on one line and is cut off (text-overflow: clip, no ellipsis); the height never changes."
+  },
+  "props": [
+    { "name": "Content", "kind": "figma-only" },
+    { "name": "isInvalid", "kind": "boolean", "default": false },
+    { "name": "disabled", "kind": "boolean", "default": false },
+    { "name": "State", "kind": "figma-only" }
+  ],
+  "textProps": [
+    { "name": "placeholder", "default": "Enter text…", "layer": "placeholder" },
+    { "name": "value", "default": "Hello world", "layer": "value" }
+  ],
+  "states": [
+    { "manifest": "placeholder", "set": { "Content": "placeholder", "State": "Default" }, "text": "placeholder" },
+    { "manifest": "hover+placeholder", "set": { "Content": "placeholder", "State": "Hover" }, "text": "placeholder" },
+    { "manifest": "focus+placeholder", "set": { "Content": "placeholder", "State": "Focus" }, "text": "placeholder" },
+    { "manifest": "disabled+placeholder", "set": { "Content": "placeholder", "State": "Default", "disabled": true }, "text": "placeholder" },
+
+    { "manifest": "invalid+placeholder", "set": { "Content": "placeholder", "State": "Default", "isInvalid": true }, "text": "placeholder" },
+    { "manifest": "hover+invalid+placeholder", "set": { "Content": "placeholder", "State": "Hover", "isInvalid": true }, "text": "placeholder" },
+    { "manifest": "focus+invalid+placeholder", "set": { "Content": "placeholder", "State": "Focus", "isInvalid": true }, "text": "placeholder" },
+    { "manifest": "disabled+invalid+placeholder", "set": { "Content": "placeholder", "State": "Default", "isInvalid": true, "disabled": true }, "text": "placeholder" },
+
+    { "manifest": "default", "set": { "Content": "value", "State": "Default" }, "text": "value" },
+    { "manifest": "hover", "set": { "Content": "value", "State": "Hover" }, "text": "value" },
+    { "manifest": "focus", "set": { "Content": "value", "State": "Focus" }, "text": "value" },
+    { "manifest": "disabled", "set": { "Content": "value", "State": "Default", "disabled": true }, "text": "value" },
+
+    { "manifest": "invalid", "set": { "Content": "value", "State": "Default", "isInvalid": true }, "text": "value" },
+    { "manifest": "hover+invalid", "set": { "Content": "value", "State": "Hover", "isInvalid": true }, "text": "value", "why": "[data-invalid] comes after :hover in the recipe with equal specificity, so the danger border wins." },
+    { "manifest": "focus+invalid", "set": { "Content": "value", "State": "Focus", "isInvalid": true }, "text": "value", "why": "Danger border (source order) and the danger ring ([data-invalid]:focus-visible)." },
+    { "manifest": "disabled+invalid", "set": { "Content": "value", "State": "Default", "isInvalid": true, "disabled": true }, "text": "value" }
+  ],
+  "grid": {
+    "rows": ["Content", "isInvalid"],
+    "columnLabels": ["State=Default", "State=Hover", "State=Focus", "disabled=true"]
+  }
+}

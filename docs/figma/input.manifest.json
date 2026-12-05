@@ -1,0 +1,2715 @@
+{
+  "generatedBy": "component-to-figma/extract-manifest.mjs",
+  "recipe": "src/components/Input/recipe.ts",
+  "export": "inputRecipe",
+  "prefix": "ds",
+  "axes": {},
+  "defaultVariants": {},
+  "states": {
+    "default": [],
+    "placeholder": [
+      "placeholder"
+    ],
+    "hover": [
+      "hover"
+    ],
+    "focus": [
+      "focus"
+    ],
+    "invalid": [
+      "invalid"
+    ],
+    "focus+invalid": [
+      "focus",
+      "invalid"
+    ],
+    "disabled": [
+      "disabled"
+    ],
+    "hover+invalid": [
+      "hover",
+      "invalid"
+    ],
+    "disabled+invalid": [
+      "disabled",
+      "invalid"
+    ],
+    "hover+placeholder": [
+      "hover",
+      "placeholder"
+    ],
+    "focus+placeholder": [
+      "focus",
+      "placeholder"
+    ],
+    "disabled+placeholder": [
+      "disabled",
+      "placeholder"
+    ],
+    "invalid+placeholder": [
+      "invalid",
+      "placeholder"
+    ],
+    "hover+invalid+placeholder": [
+      "hover",
+      "invalid",
+      "placeholder"
+    ],
+    "focus+invalid+placeholder": [
+      "focus",
+      "invalid",
+      "placeholder"
+    ],
+    "disabled+invalid+placeholder": [
+      "disabled",
+      "invalid",
+      "placeholder"
+    ]
+  },
+  "findings": [
+    {
+      "type": "literal-nonvisual",
+      "prop": "display",
+      "raw": "block",
+      "literal": "block",
+      "from": "base"
+    },
+    {
+      "type": "literal",
+      "prop": "width",
+      "raw": "100%",
+      "literal": "100%",
+      "from": "base"
+    },
+    {
+      "type": "literal",
+      "prop": "border",
+      "raw": "1px solid var(--ds-input-border-color)",
+      "literal": "1px solid",
+      "from": "base"
+    },
+    {
+      "type": "literal-keyword",
+      "prop": "outline",
+      "raw": "none",
+      "literal": "none",
+      "from": "base"
+    },
+    {
+      "type": "literal-nonvisual",
+      "prop": "transition",
+      "raw": "border-color 150ms ease, box-shadow 150ms ease",
+      "literal": "border-color 150ms ease, box-shadow 150ms ease",
+      "from": "base"
+    },
+    {
+      "type": "literal",
+      "prop": "boxShadow",
+      "raw": "0 0 0 3px var(--ds-input-border-color-focus)",
+      "literal": "0 0 0 3px",
+      "from": "base"
+    },
+    {
+      "type": "literal-nonvisual",
+      "prop": "cursor",
+      "raw": "not-allowed",
+      "literal": "not-allowed",
+      "from": "base"
+    },
+    {
+      "type": "literal",
+      "prop": "opacity",
+      "raw": 0.5,
+      "literal": "0.5",
+      "from": "base"
+    }
+  ],
+  "entries": [
+    {
+      "axes": {},
+      "state": "default",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "hover",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-hover)",
+          "refs": [
+            {
+              "token": "input-border-color-hover",
+              "layer": "component",
+              "variableId": "VariableID:1:127",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "hover"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "focus",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-focus)",
+          "refs": [
+            {
+              "token": "input-border-color-focus",
+              "layer": "component",
+              "variableId": "VariableID:1:128",
+              "resolved": "oklch(67% 0.17 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "focus"
+          ]
+        },
+        "boxShadow": {
+          "raw": "0 0 0 3px var(--ds-input-border-color-focus)",
+          "refs": [
+            {
+              "token": "input-border-color-focus",
+              "layer": "component",
+              "variableId": "VariableID:1:128",
+              "resolved": "oklch(67% 0.17 250)",
+              "px": null
+            }
+          ],
+          "literal": "0 0 0 3px",
+          "from": "base",
+          "when": [
+            "focus"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "invalid",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "focus+invalid",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        },
+        "boxShadow": {
+          "raw": "0 0 0 3px var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": "0 0 0 3px",
+          "from": "base",
+          "when": [
+            "focus",
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "disabled",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "cursor": {
+          "raw": "not-allowed",
+          "refs": [],
+          "literal": "not-allowed",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        },
+        "opacity": {
+          "raw": 0.5,
+          "refs": [],
+          "literal": "0.5",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "hover+invalid",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "disabled+invalid",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-color)",
+          "refs": [
+            {
+              "token": "input-color",
+              "layer": "component",
+              "variableId": "VariableID:1:134",
+              "resolved": "oklch(15% 0.003 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        },
+        "cursor": {
+          "raw": "not-allowed",
+          "refs": [],
+          "literal": "not-allowed",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        },
+        "opacity": {
+          "raw": 0.5,
+          "refs": [],
+          "literal": "0.5",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "hover+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-hover)",
+          "refs": [
+            {
+              "token": "input-border-color-hover",
+              "layer": "component",
+              "variableId": "VariableID:1:127",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "hover"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "focus+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-focus)",
+          "refs": [
+            {
+              "token": "input-border-color-focus",
+              "layer": "component",
+              "variableId": "VariableID:1:128",
+              "resolved": "oklch(67% 0.17 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "focus"
+          ]
+        },
+        "boxShadow": {
+          "raw": "0 0 0 3px var(--ds-input-border-color-focus)",
+          "refs": [
+            {
+              "token": "input-border-color-focus",
+              "layer": "component",
+              "variableId": "VariableID:1:128",
+              "resolved": "oklch(67% 0.17 250)",
+              "px": null
+            }
+          ],
+          "literal": "0 0 0 3px",
+          "from": "base",
+          "when": [
+            "focus"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "disabled+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "cursor": {
+          "raw": "not-allowed",
+          "refs": [],
+          "literal": "not-allowed",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        },
+        "opacity": {
+          "raw": 0.5,
+          "refs": [],
+          "literal": "0.5",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "invalid+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "hover+invalid+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "focus+invalid+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        },
+        "boxShadow": {
+          "raw": "0 0 0 3px var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": "0 0 0 3px",
+          "from": "base",
+          "when": [
+            "focus",
+            "invalid"
+          ]
+        }
+      }
+    },
+    {
+      "axes": {},
+      "state": "disabled+invalid+placeholder",
+      "styles": {
+        "display": {
+          "raw": "block",
+          "refs": [],
+          "literal": "block",
+          "from": "base",
+          "when": []
+        },
+        "width": {
+          "raw": "100%",
+          "refs": [],
+          "literal": "100%",
+          "from": "base",
+          "when": []
+        },
+        "backgroundColor": {
+          "raw": "var(--ds-input-bg)",
+          "refs": [
+            {
+              "token": "input-bg",
+              "layer": "component",
+              "variableId": "VariableID:1:125",
+              "resolved": "oklch(100% 0 0)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "border": {
+          "raw": "1px solid var(--ds-input-border-color)",
+          "refs": [
+            {
+              "token": "input-border-color",
+              "layer": "component",
+              "variableId": "VariableID:1:126",
+              "resolved": "oklch(91% 0.008 250)",
+              "px": null
+            }
+          ],
+          "literal": "1px solid",
+          "from": "base",
+          "when": []
+        },
+        "borderRadius": {
+          "raw": "var(--ds-input-border-radius)",
+          "refs": [
+            {
+              "token": "input-border-radius",
+              "layer": "component",
+              "variableId": "VariableID:1:130",
+              "resolved": "0.375rem",
+              "px": 6
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingInline": {
+          "raw": "var(--ds-input-padding-x)",
+          "refs": [
+            {
+              "token": "input-padding-x",
+              "layer": "component",
+              "variableId": "VariableID:1:131",
+              "resolved": "0.75rem",
+              "px": 12
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "paddingBlock": {
+          "raw": "var(--ds-input-padding-y)",
+          "refs": [
+            {
+              "token": "input-padding-y",
+              "layer": "component",
+              "variableId": "VariableID:1:132",
+              "resolved": "0.5rem",
+              "px": 8
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "fontSize": {
+          "raw": "var(--ds-input-font-size)",
+          "refs": [
+            {
+              "token": "input-font-size",
+              "layer": "component",
+              "variableId": "VariableID:1:133",
+              "resolved": "1rem",
+              "px": 16
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": []
+        },
+        "color": {
+          "raw": "var(--ds-input-placeholder-color)",
+          "refs": [
+            {
+              "token": "input-placeholder-color",
+              "layer": "component",
+              "variableId": "VariableID:1:135",
+              "resolved": "oklch(70% 0.015 250)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "placeholder"
+          ]
+        },
+        "outline": {
+          "raw": "none",
+          "refs": [],
+          "literal": "none",
+          "from": "base",
+          "when": []
+        },
+        "transition": {
+          "raw": "border-color 150ms ease, box-shadow 150ms ease",
+          "refs": [],
+          "literal": "border-color 150ms ease, box-shadow 150ms ease",
+          "from": "base",
+          "when": []
+        },
+        "borderColor": {
+          "raw": "var(--ds-input-border-color-danger)",
+          "refs": [
+            {
+              "token": "input-border-color-danger",
+              "layer": "component",
+              "variableId": "VariableID:1:129",
+              "resolved": "oklch(55% 0.22 25)",
+              "px": null
+            }
+          ],
+          "literal": null,
+          "from": "base",
+          "when": [
+            "invalid"
+          ]
+        },
+        "cursor": {
+          "raw": "not-allowed",
+          "refs": [],
+          "literal": "not-allowed",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        },
+        "opacity": {
+          "raw": 0.5,
+          "refs": [],
+          "literal": "0.5",
+          "from": "base",
+          "when": [
+            "disabled"
+          ]
+        }
+      }
+    }
+  ]
+}

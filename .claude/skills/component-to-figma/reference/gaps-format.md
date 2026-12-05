@@ -35,4 +35,6 @@ One file renders both reports: `scripts/render-gaps-md.mjs` (markdown) and `figm
 }
 ```
 
+Use `optionBlocks` when there are several open problems (example: `docs/gaps/input.gaps.json`); both renderers accept either form.
+
 Suggested groups, in order: **Token coverage** (T: literals and layer skips from `manifest.findings`), **Decided by the browser or Chakra** (B: from the Storybook measurements), **Figma limits** (F: from `plan.unmapped` and the translation rules), **Repo and sync** (R: drift and anything else found along the way).
