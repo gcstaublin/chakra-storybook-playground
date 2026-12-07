@@ -42,8 +42,6 @@ export const dialogRecipe = defineSlotRecipe({
       position: "relative",
       display: "flex",
       flexDirection: "column",
-      // No global reset is loaded, so include padding in maxHeight explicitly.
-      boxSizing: "border-box",
       width: "100%",
       maxHeight: "100%",
       backgroundColor: "var(--ds-dialog-bg)",
@@ -67,15 +65,12 @@ export const dialogRecipe = defineSlotRecipe({
     title: {
       margin: 0,
       fontSize: "var(--ds-font-size-xl)",
+      lineHeight: "var(--ds-line-height-heading)",
       fontWeight: "var(--ds-font-weight-semibold)",
       color: "var(--ds-color-text-primary)",
       // Focused programmatically (initialFocus="heading") to orient the
       // user; it isn't interactive, so no focus ring.
       "&:focus": { outline: "none" },
-    },
-    description: {
-      margin: "0 0 var(--ds-space-4)",
-      "&:last-child": { marginBottom: 0 },
     },
     closeTrigger: {
       position: "absolute",
@@ -105,6 +100,12 @@ export const dialogRecipe = defineSlotRecipe({
       flex: "1",
       minHeight: 0,
       overflowY: "auto",
+      // The body owns spacing between its content (Dialog gap A2).
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--ds-dialog-body-gap)",
+      fontSize: "var(--ds-font-size-body)",
+      lineHeight: "var(--ds-line-height-body)",
       color: "var(--ds-color-text-secondary)",
     },
     footer: {

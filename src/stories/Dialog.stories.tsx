@@ -72,10 +72,12 @@ function FormDemo() {
           </>
         }
       >
-        <label htmlFor="project-name" style={{ display: "block", marginBottom: 8 }}>
-          Project name
-        </label>
-        <Input id="project-name" defaultValue="Playground" />
+        {/* Grouped so the label sits close to its field; the dialog body's
+            gap spaces this group from any other content. */}
+        <div style={{ display: "grid", gap: "var(--ds-space-2)" }}>
+          <label htmlFor="project-name">Project name</label>
+          <Input id="project-name" defaultValue="Playground" />
+        </div>
       </Dialog>
     </>
   );
@@ -100,7 +102,7 @@ function LongContentDemo() {
         }
       >
         {Array.from({ length: 20 }, (_, i) => (
-          <p key={i} style={{ margin: "0 0 16px" }}>
+          <p key={i}>
             Section {i + 1}. The body scrolls inside the dialog while the title and
             actions stay in place.
           </p>
