@@ -9,24 +9,26 @@
     "description": "Built from src/components/Dialog/recipe.ts (a slot recipe). A container with three areas: a locked header (title text only), a body slot (children) and a footer slot (footer). Lowercase props are 1:1 with code (size, title, children, footer); Capitalized props are Figma-only (Show header, Show footer). Show header off is a dialog named by aria-label instead of a title. The close (×) button is always shown, as in code. Width is a max width bound to dialog/max-width-*: instances can shrink, never grow past it."
   },
   "font": {
-    "family": "Times New Roman",
+    "family": "SF Pro Text",
     "style": "Regular",
-    "titleStyle": "Bold",
-    "why": "No font-family token and no font on the dialog, so Storybook renders the title and body text in the browser default serif (Times; the 600 title renders as Times Bold). Footer buttons keep their own Arial. No line-height in the recipe, so the browser uses `normal`: 23px for the 20px title, 18.5px per 16px body line. Figma Auto rounds body lines to 18px."
+    "titleFamily": "SF Pro Display",
+    "titleStyle": "Semibold",
+    "why": "font-family-body is system-ui (global reset, PR #38), which renders SF Pro on macOS. Figma has no system-ui, so the body (16px) uses SF Pro Text and the title (20px) SF Pro Display, following Apple's switch at 20px. Letter spacing stays 0: macOS adjusts system-ui spacing by size (about -2% at 16px, +2.2% at the 20px title against Display) and Figma doesn't (gap F6). Footer buttons use the Button styles."
   },
   "textStyles": [
     {
       "name": "Dialog/Title",
       "fontSize": "font-size-xl",
       "fontWeight": "font-weight-semibold",
-      "lineHeight": "AUTO"
+      "lineHeight": 125,
+      "why": "line-height-heading → line-height-tight (1.25) as a percentage; Figma can't bind unitless line heights."
     },
     {
       "name": "Dialog/Body",
-      "fontSize": "font-size-md",
+      "fontSize": "font-size-body",
       "fontWeight": "font-weight-normal",
-      "lineHeight": "AUTO",
-      "why": "The body inherits 16px / 400 from the page; the recipe sets neither. Bound to the base tokens that match what renders."
+      "lineHeight": 150,
+      "why": "The body part sets font-size-body and line-height-body (→ line-height-normal, 1.5). Weight isn't set in code; 400 is inherited, so font-weight-normal is bound because it matches what renders."
     }
   ],
   "layout": {
@@ -78,7 +80,8 @@
       "width": "fill",
       "height": "hug; fill in size=full",
       "default": "_Dialog/Body instance",
-      "why": "Always rendered in code; empty when there is no description or children."
+      "why": "Always rendered in code; empty when there is no description or children. The body is a flex column with gap: dialog-body-gap (16px), so the slot spaces its content with the same bound gap; the description has no margin.",
+      "gap": "dialog-body-gap"
     },
     "footer": {
       "figmaSlot": "footer",
@@ -209,11 +212,6 @@
     "size": "md"
   },
   "knownGaps": [
-    {
-      "item": "Description margin",
-      "current": "In code the description has a 16px bottom margin (space-4) only when content follows it (0 as last child). The Figma body slot has no gap and _Dialog/Body no padding, so content added below the default message sits flush against it.",
-      "decision": "Logged, not solved in Figma (2026-12-05): spacing between body content needs deeper thinking on the code side first (who owns it: the body, the description, or the content)."
-    },
     {
       "item": "Slots are hand-made",
       "current": "build-dialog.js doesn't create Figma slots yet (the plugin API can), and a full rebuild replaces the set, which removes them. sm, lg and full were added by duplicating md (figma/dialog-add-sizes.js), which re-links the property links clone() drops.",

@@ -382,7 +382,13 @@
       "arial",
       "sans-serif"
     ],
-    "$type": "fontFamily"
+    "$type": "fontFamily",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:268",
+        "collectionId": "VariableCollectionId:1:2"
+      }
+    }
   },
   "font-family-mono": {
     "$value": [
@@ -395,7 +401,13 @@
       "Courier New",
       "monospace"
     ],
-    "$type": "fontFamily"
+    "$type": "fontFamily",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:269",
+        "collectionId": "VariableCollectionId:1:2"
+      }
+    }
   },
 
   "font-size-xs": {
@@ -502,7 +514,13 @@
 
   "line-height-set-solid": {
     "$value": 1,
-    "$type": "number"
+    "$type": "number",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:270",
+        "collectionId": "VariableCollectionId:1:2"
+      }
+    }
   },
 
   "line-height-tight": {
@@ -548,7 +566,13 @@
 
   "control-height-md": {
     "$value": "2.25rem",
-    "$type": "dimension"
+    "$type": "dimension",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:271",
+        "collectionId": "VariableCollectionId:1:2"
+      }
+    }
   },
 
   "border-radius-none": {

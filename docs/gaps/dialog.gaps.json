@@ -1,14 +1,14 @@
 {
   "component": "Dialog",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "source": "src/components/Dialog/recipe.ts",
   "figma": {
     "file": "Chakra <> Github Sync",
     "page": "Dialog",
     "componentSet": "Dialog (4 variants)"
   },
-  "status": "Built: 4 sizes, 2 slots; 4 literals; within 1px of Storybook",
-  "summary": "The Figma Dialog is a container that matches code: a locked header (`Show header`, `title`), a `children` body slot defaulting to `_Dialog/Body`, a `footer` slot defaulting to two Buttons (`Show footer`), and an always-shown close button. Sizes use a max width bound to new `dialog/max-width-*` variables, so instances shrink but never grow past code's cap. The biggest gaps: text renders in the browser's default Times, body text runs under the close button when there's no title, Figma's `dialog/overlay` still points at white, and spacing inside the body needs a code-side decision.",
+  "status": "4 sizes, 2 slots; SF Pro; matches Storybook",
+  "summary": "The Figma Dialog is a container that matches code: a locked header (`Show header`, `title`), a `children` body slot defaulting to `_Dialog/Body`, a `footer` slot defaulting to two Buttons (`Show footer`), and an always-shown close button. Text is SF Pro (Display for the 20px title, Text for the body) with code's line heights, and the body slot spaces its content with a 16px gap bound to `dialog/body-gap`. Closed by the global CSS reset (PR #38) and the Figma sync on 2026-12-06: B1 font family, B2 line height (title 25px, body lines 24px; sm 400 × 213 matches exactly), B3 body text size (now `font-size-body`), A2 spacing inside the body (the body owns it with a gap) and A4 the Form dialog's Input overflow (496px in a 496px body). Still open: body text can run under the close button when there's no title, Figma's `dialog/overlay` still points at white, and the shadow, opacity and motion tokens.",
   "groups": [
     {
       "title": "Token coverage",
@@ -43,7 +43,7 @@
           "kind": "Code",
           "severity": "Low",
           "item": "Parts skip the component layer",
-          "current": "Only content uses `dialog-*` tokens. Title (`font-size-xl`, `font-weight-semibold`, `color-text-primary`), body color (`color-text-secondary`), header and footer spacing (`space-4`, `space-6`, `space-8`, `space-3`) and the positioner margin (`space-4`) use base or semantic tokens directly.",
+          "current": "Content and body spacing (`dialog-body-gap`) use `dialog-*` tokens. Title (`font-size-xl`, `font-weight-semibold`, `line-height-heading`, `color-text-primary`), body text (`font-size-body`, `line-height-body`, `color-text-secondary`), header and footer spacing (`space-4`, `space-6`, `space-8`, `space-3`) and the positioner margin (`space-4`) use base or semantic tokens directly.",
           "opportunity": "Add component tokens where the dialog should be able to diverge, at least `dialog-title-font-size`, `dialog-title-color`, `dialog-body-color`, `dialog-footer-gap`."
         },
         {
@@ -66,31 +66,15 @@
     },
     {
       "title": "Decided by the browser or Chakra",
-      "description": "Things nothing in code sets, so the browser fills them in. Measured in Storybook (all five Dialog stories, 1024 × 768).",
+      "description": "Things nothing in code sets, so the browser fills them in. Measured in Storybook (1024 × 768).",
       "gaps": [
         {
-          "id": "B1",
-          "kind": "Browser",
-          "severity": "High",
-          "item": "Font family",
-          "current": "Nothing sets a font on the dialog or page, so the title and body render in the browser default serif (Times; the 600 title as Times Bold) while footer buttons render in Arial. Figma mirrors it with Times New Roman in `Dialog/Title` and `Dialog/Body`.",
-          "opportunity": "Same fix as Button B1 and Input B3: add `font-family-body`, apply it globally or on the dialog content, then switch both text styles."
-        },
-        {
-          "id": "B2",
-          "kind": "Browser",
-          "severity": "Med",
-          "item": "Line height",
-          "current": "Not set, so `normal`: 23px for the 20px title, 18.5px per body line. Figma Auto rounds body lines to 18px: sm is 199 vs 200, md and lg 181 vs 181.5, no-title md 142 vs 142.5.",
-          "opportunity": "Add title and body line-height tokens (or a global body line height), then use percentage line heights in the text styles."
-        },
-        {
-          "id": "B3",
+          "id": "B4",
           "kind": "Browser",
           "severity": "Low",
-          "item": "Body text size and weight",
-          "current": "The body inherits 16px / 400 from the page; the recipe sets neither. `Dialog/Body` is bound to `font-size-md` and `font-weight-normal` because they match what renders.",
-          "opportunity": "Set them on the body part so Figma's binding reflects code, not a coincidence."
+          "item": "Body weight is inherited",
+          "current": "The body part now sets its size and line height, but not its weight: 400 comes from the page. `Dialog/Body` binds `font-weight-normal` because it matches what renders.",
+          "opportunity": "Accept, or set `fontWeight: var(--ds-font-weight-normal)` on the body so the binding reflects code."
         }
       ]
     },
@@ -103,16 +87,8 @@
           "kind": "Code",
           "severity": "Med",
           "item": "No-title body runs under the close button",
-          "current": "The header reserves `space-8` on the right for the ×, but with no title there's no header. In the NoTitle story the text line ends at x 524 and the close button starts at x 516 (8px overlap, rows y 32–44). Figma shows the same with `Show header` off.",
-          "opportunity": "See the no-title options. Not changed in this PR."
-        },
-        {
-          "id": "A2",
-          "kind": "Code",
-          "severity": "Med",
-          "item": "Spacing inside the body",
-          "current": "The body sets no spacing. Only the description has a margin: 16px (`space-4`) when content follows it, 0 when it's last. Other content brings its own (8px label margin in Form, 16px paragraph margins in LongContent). Figma's `children` slot has no gap, so content added under the default message sits flush against it.",
-          "opportunity": "Decide in code who owns spacing between body content (the body as a gap, the description, or the content), then mirror it in the slot. Deliberately not solved in Figma until then."
+          "current": "The header reserves `space-8` on the right for the ×, but with no title there's no header, so the body runs the full width, under the close button. In the NoTitle story (md, positions relative to the dialog) the body reaches x 528 and the × covers x 516–548, y 12–44; the first text line (y 35–54) happens to wrap at x 502, 14px short of it. A longer first word would run under it. Figma shows the same with `Show header` off.",
+          "opportunity": "See the no-title options."
         },
         {
           "id": "A3",
@@ -121,14 +97,6 @@
           "item": "Bespoke close button",
           "current": "The × is a styled `Dialog.CloseTrigger` with an inline SVG, always rendered, with no prop to hide or replace it. Figma has a private `_Dialog/Close` set (Default, Hover, Focus) instanced in every size.",
           "opportunity": "Build IconButton, use it for the close trigger, build it in Figma, then swap the `_Dialog/Close` instance and delete the private set."
-        },
-        {
-          "id": "A4",
-          "kind": "Code",
-          "severity": "Med",
-          "item": "Input overflows the body",
-          "current": "In the Form story the Input is 522px wide in a 496px body (Input B1: content-box with width 100%). The body scrolls sideways (`overflow-y: auto` makes overflow-x auto too) and the input's right edge is cut off.",
-          "opportunity": "Fix Input B1 (`boxSizing: border-box`); the Dialog needs no change."
         },
         {
           "id": "A5",
@@ -191,6 +159,14 @@
           "item": "Body scrolling",
           "current": "In code the dialog caps at the viewport height minus 32px and the body scrolls with header and footer pinned (LongContent: 1060px of content in a 573px body). Figma components grow instead.",
           "opportunity": "For tall content, fix the instance height and turn on vertical scrolling for the body in prototypes."
+        },
+        {
+          "id": "F6",
+          "kind": "Figma",
+          "severity": "Low",
+          "item": "SF tracking changes text widths",
+          "current": "Storybook renders `system-ui`, and macOS adjusts SF's letter spacing by size; Figma names SF Pro Text/Display and applies no adjustment. Measured on a 51-character line, browser vs Figma: the 16px body is about 2% wider in Figma and the 20px title about 2.2% narrower (macOS spaces it more loosely than static SF Pro Display). Footer buttons are 2–3px wider (Cancel 90 vs 88.1, Confirm 100 vs 97.1). Heights match, and the default description wraps the same in every size, but text near a line break can wrap differently.",
+          "opportunity": "Decided 2026-12-06: leave letter spacing at 0 and log it (see Button F4). `Dialog/Title` (SF Pro Display) and `Dialog/Body` (SF Pro Text) name their families rather than binding `font-family/body`; see Button F5 for why."
         }
       ]
     },
@@ -237,19 +213,19 @@
           "item": "New max-width variables",
           "current": "Created `dialog/max-width-sm|md|lg` (400, 560, 800) in the Component collection and wrote their IDs into `src/tokens/component.json`.",
           "opportunity": "None; listed so the token change is visible in review."
+        },
+        {
+          "id": "R6",
+          "kind": "Both",
+          "severity": "Low",
+          "item": "New reset variables",
+          "current": "Added `dialog/body-gap` (Component, aliases `space/4`) and the semantic `font-size/body` and `line-height/*` variables, and wrote their IDs into `src/tokens/*.json`. `Dialog/Body` now binds `font-size/body`.",
+          "opportunity": "None; listed so the token change is visible in review."
         }
       ]
     }
   ],
   "questions": [
-    {
-      "title": "Is Times intended?",
-      "body": "Almost certainly not: no font is set anywhere, so dialogs mix Times text with Arial buttons. Figma mirrors it so the gap stays visible (B1)."
-    },
-    {
-      "title": "Who owns spacing in the body?",
-      "body": "Today only the description has a margin, and everything else spaces itself. A body gap would be simpler to mirror in Figma, but changes how existing content is spaced (A2)."
-    },
     {
       "title": "Should no-title dialogs keep the close button?",
       "body": "With no title, the × sits over the first body line (A1). Either reserve room for it, or let callers hide it when the footer has a Cancel action."
@@ -293,10 +269,7 @@
   ],
   "nextSteps": [
     "Figma: re-point `dialog/overlay` to `color/surface/overlay` (R1).",
-    "Code: decide who owns spacing in the body (A2), then mirror it in the `children` slot.",
     "Code: pad the body when there's no header (A1, first option).",
-    "Code: add a body font-family token and apply it (B1), then switch the Dialog text styles.",
-    "Code: fix Input B1 (border-box), which also fixes the Form dialog (A4).",
     "Tokens: overlay opacity (T2), motion (T3); token sync: effect styles from shadow tokens (T1).",
     "Later: IconButton for the close button (A3); container builder from Dialog and the rebuilt Card (R2)."
   ]
