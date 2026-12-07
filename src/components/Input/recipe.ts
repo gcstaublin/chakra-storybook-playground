@@ -4,6 +4,9 @@ export const inputRecipe = defineRecipe({
   base: {
     display: "block",
     width: "100%",
+    // Shared with Button md so form controls line up (sizes: issue #37).
+    height: "var(--ds-control-height-md)",
+    lineHeight: "var(--ds-line-height-set-solid)",
     backgroundColor: "var(--ds-input-bg)",
     border: "1px solid var(--ds-input-border-color)",
     borderRadius: "var(--ds-input-border-radius)",

@@ -11,7 +11,7 @@ export const buttonRecipe = defineRecipe({
     cursor: "pointer",
     border: "2px solid transparent",
     transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease",
-    lineHeight: 1,
+    lineHeight: "var(--ds-line-height-set-solid)",
     textDecoration: "none",
     "&:focus-visible": {
       outline: "2px solid var(--ds-button-focus-ring-color)",
@@ -63,6 +63,8 @@ export const buttonRecipe = defineRecipe({
         fontSize: "var(--ds-button-font-size-sm)",
       },
       md: {
+        // Shared with Input so form controls line up (sm/lg: issue #37).
+        height: "var(--ds-control-height-md)",
         paddingInline: "var(--ds-button-padding-x-md)",
         paddingBlock: "var(--ds-button-padding-y-md)",
         fontSize: "var(--ds-button-font-size-md)",

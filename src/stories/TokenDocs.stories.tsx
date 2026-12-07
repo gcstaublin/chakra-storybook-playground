@@ -6,7 +6,8 @@ import componentTokens from "../tokens/component.json";
 // ── Types ────────────────────────────────────────────────────────────────────
 
 interface Token {
-  $value: string | number;
+  // Arrays: DTCG font-family stacks, one font per item.
+  $value: string | number | string[];
   $type: string;
 }
 
@@ -18,8 +19,9 @@ function cssVar(name: string) {
   return `--ds-${name}`;
 }
 
-function resolveValue(value: string | number, allTokens: TokenMap): string {
+function resolveValue(value: Token["$value"], allTokens: TokenMap): string {
   if (typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.join(", ");
   const ref = value.match(/^\{(.+)\}$/);
   if (ref) {
     const referenced = allTokens[ref[1]];

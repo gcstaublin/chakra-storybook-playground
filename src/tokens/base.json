@@ -366,13 +366,34 @@
 
   "font-family-sans": {
     "$value": [
-      "-apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, Adwaita Sans, Cantarell, Ubuntu, roboto, noto, helvetica, arial, sans-serif"
+      "system-ui",
+      "-apple-system",
+      "BlinkMacSystemFont",
+      "avenir next",
+      "avenir",
+      "segoe ui",
+      "helvetica neue",
+      "Adwaita Sans",
+      "Cantarell",
+      "Ubuntu",
+      "roboto",
+      "noto",
+      "helvetica",
+      "arial",
+      "sans-serif"
     ],
     "$type": "fontFamily"
   },
   "font-family-mono": {
     "$value": [
-      "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+      "ui-monospace",
+      "SFMono-Regular",
+      "Menlo",
+      "Monaco",
+      "Consolas",
+      "Liberation Mono",
+      "Courier New",
+      "monospace"
     ],
     "$type": "fontFamily"
   },
@@ -523,6 +544,11 @@
         "collectionId": "VariableCollectionId:1:2"
       }
     }
+  },
+
+  "control-height-md": {
+    "$value": "2.25rem",
+    "$type": "dimension"
   },
 
   "border-radius-none": {
