@@ -246,32 +246,74 @@
   },
   "color-text-body": {
     "$value": "{color-text-primary}",
-    "$type": "color"
+    "$type": "color",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:277",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
 
   "color-background-page": {
     "$value": "{color-surface-default}",
-    "$type": "color"
+    "$type": "color",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:278",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
 
   "font-family-body": {
     "$value": "{font-family-sans}",
-    "$type": "fontFamily"
+    "$type": "fontFamily",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:272",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
   "font-family-heading": {
     "$value": "{font-family-sans}",
-    "$type": "fontFamily"
+    "$type": "fontFamily",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:273",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
   "font-size-body": {
     "$value": "{font-size-md}",
-    "$type": "dimension"
+    "$type": "dimension",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:274",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
   "line-height-body": {
     "$value": "{line-height-normal}",
-    "$type": "number"
+    "$type": "number",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:275",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   },
   "line-height-heading": {
     "$value": "{line-height-tight}",
-    "$type": "number"
+    "$type": "number",
+    "$extensions": {
+      "figma": {
+        "variableId": "VariableID:67:276",
+        "collectionId": "VariableCollectionId:1:67"
+      }
+    }
   }
 }

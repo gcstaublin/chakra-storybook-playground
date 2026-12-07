@@ -9,15 +9,17 @@
     "description": "Built from src/components/Input/recipe.ts. Lowercase props are 1:1 with code (isInvalid, disabled, placeholder, value); Capitalized props (State, Content) are Figma-only. Content picks which text shows; both texts are kept as instance properties, so a custom placeholder and value survive any variant swap. Code width is 100% of the container; resize instances to fit."
   },
   "font": {
-    "family": "Arial",
+    "family": "SF Pro Text",
     "style": "Regular",
-    "why": "No font-family token; Storybook renders the browser default input font (Arial 400). No line-height in the recipe, so the browser uses `normal` (18.5px at 16px); Figma Auto is the closest match but rounds the text to 18px, so Figma is 36px tall against 36.5px."
+    "why": "The Input inherits font-family-body (system-ui, global reset in PR #38), which renders SF Pro on macOS; Figma names SF Pro Text (16px is under 20px). Line height is line-height-set-solid (100%). Letter spacing stays 0: macOS tightens system-ui by about -2% at 16px and Figma doesn't (gap F3)."
   },
-  "textStyles": { "axis": null, "name": "Input", "lineHeight": "AUTO" },
+  "textStyles": { "axis": null, "name": "Input" },
   "layout": {
     "width": 320,
     "align": "start",
     "overflow": "clip",
+    "height": "control-height-md",
+    "heightWhy": "height: control-height-md (36px, shared with Button md); the text is centred vertically, as in a native <input>. plan.mjs has no height rule yet (gap R5), so the fixed, bound height was set by hand on 2026-12-06; a rebuild would drop it.",
     "why": "Recipe width is 100%; 320 is the AllStates story container. Text is left-aligned and, like a native <input>, stays on one line and is cut off (text-overflow: clip, no ellipsis); the height never changes."
   },
   "props": [

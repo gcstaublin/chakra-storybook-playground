@@ -9,11 +9,15 @@
     "description": "Built from src/components/Button/recipe.ts. Lowercase props are 1:1 with code; Capitalized props (State, Label) are Figma-only."
   },
   "font": {
-    "family": "Arial",
-    "style": "Bold",
-    "why": "No font-family token; Storybook renders the browser default button font (Arial). Weight 600 resolves to Arial Bold."
+    "family": "SF Pro Text",
+    "style": "Semibold",
+    "why": "font-family-body is system-ui (global reset, PR #38), which renders SF Pro on macOS. Figma has no system-ui, so the styles name SF Pro Text (all Button sizes are under 20px). Letter spacing stays 0: macOS tightens system-ui by size (about -1% at 14px to -2.6% at 18px), Figma doesn't, so Figma labels run 2-5% wider (gap F2)."
   },
   "textStyles": { "axis": "size", "name": "Button/{size}" },
+  "layout": {
+    "heights": { "md": "control-height-md" },
+    "why": "size md sets height: control-height-md (36px, shared with Input). plan.mjs has no height rule yet (gap R6), so the fixed, bound height was set on the md variants by hand on 2026-12-06; a rebuild would drop it. sm and lg hug (26px, 46px)."
+  },
   "label": { "default": "Button" },
   "props": [
     { "name": "variant", "kind": "axis", "axis": "variant" },
